@@ -1,149 +1,364 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Nidhi Sharma</title>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' media='screen' href='./css/main.css'>
-    <script src='main.js'></script>
-    <script src="https://kit.fontawesome.com/0963438a4d.js" crossorigin="anonymous"></script>
-    <style>
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<title>Nidhi Sharma - Software Engineer</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link
+			rel="stylesheet"
+			type="text/css"
+			media="screen"
+			href="./css/main.css"
+		/>
+		<script src="main.js"></script>
+		<!-- <script
+			src="https://kit.fontawesome.com/0963438a4d.js"
+			crossorigin="anonymous"
+		></script> -->
+		<script
+			src="https://kit.fontawesome.com/f32393d376.js"
+			crossorigin="anonymous"
+		></script>
+	</head>
+	<body>
+		<nav class="navbar">
+			<div class="nav-item navbar-brand">
+				<a class="nav-link" href="index.html"
+					><i class="fa-solid fa-hand-wave"></i>Hi there!</a
+				>
+			</div>
+			<div class="nav-item">
+				<a class="nav-link" href="#education"
+					><i class="fas fa-university"></i> Education
+				</a>
+			</div>
+			<div class="nav-item">
+				<a class="nav-link" href="#skills"
+					><i class="fas fa-star"></i> Skills</a
+				>
+			</div>
+			<div class="nav-item">
+				<a class="nav-link" href="#project"
+					><i class="fas fa-laptop-code"></i> Projects</a
+				>
+			</div>
+		</nav>
 
-    </style>
-</head>
-<body >
-    <!--****************************************************************************************-->
-        <nav>
-            <ul class="nav-list">
-                <LI class="nav-item">
-                    <a class="nav-link" href="index.html" ><i class="fas fa-home"></i>  Home</a>
-                </LI>
-                <li class="nav-item">
-                    <a class="nav-link" href="#education"><i class="fas fa-university"></i>  Education
-                        </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#skills"><i class="fas fa-star"></i>  Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#project"><i class="fas fa-laptop-code"></i>  Project</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact"><i class="fas fa-address-book"></i>  Contact</a>
-                </li>
-                <!-- <li class="nav-item">
-                    <a class="nav-link" href="#contact"><i class="far fa-address-card"></i></i> resume</a>
-                </li> -->
-            </ul>
-        </nav>
-        <!--*********************************************************************************************************************-->
-        <main class="container">
-            <div id="about">
-                <div class="profile-pic">
-                    <img src="./images/profile_pic.jpg" alt="Nidhi Sharma" />
-                </div>
-                
-                <div class="about-me">
-                    <h1>I'm
-                        <span id="name"> Nidhi Sharma </span>
-                        <div id="quality"><br />|Coding Enthusiast|</div>
-                    </h1>
-                    
-                    <p class="content about">
-                      Hello there! I am a second year engineering student in 
-                     <a href="https://www.akgec.ac.in/" >
-                        <b> Ajay Kumar Garg Engineering College Ghazizbad.</b>
-                    </a> 
-                      <br />
-                        I belong to Meerut(Uttar Pradesh), the city of freedom fighters. 
-                        I am very passionate about my studies and I enjoy learning new things.
-                        Ever since my childhood, I wanted to become an engineer and had a keen interest in electronics and computers.
-                        So I am here in my college gathering new skills and polishing them.
-                        <br />
-                        Thank you.
-                    </p>
-                </div>
-            </div>
-            <hr /><!--*******************************************************************************************************-->
-            <div id="education">
-                <h1>
-                    Education
-                </h1>
-                <p class="content">I have complete my high school in 2017, with 9.6 CGPA, from
-                    <a href="http://www.cityvocational.com">
-                        <b>City Vocatioanal Public School, Meerut Cantt.</b>
-                    </a>
-                    <br />
-                     Passed intermediate in 2019 with 95%(PCM) from the same school.
-                     <br />
-                     I am currently studying in BTech 2nd year in CSIT branch and completed the first year with an aggregate of 95.85%.
-                </p>
-            </div>
-            <hr /><!--***************************************************************************************************************-->
-            <div class="skill" id="skills">
-                <h1 >Skills: </h1>
-                <ul class="skill-list">
-                    <li><i class="fas fa-star"></i>   Programming Language: C, C++ and Python</li>
-                    <li><i class="fas fa-star"></i>   HTML, CSS and Media Query for Static and Responsive web page development.</li>
-                    <li><i class="fas fa-star"></i>   Structured Query Language</li>
-                    <li><i class="fas fa-star"></i>   Basics of OOPS(Object Oriented Programming)</li>
-                </ul>
-            </div>
-            <!--***********************************************************************************************************-->
-            <hr />
-            <div id="project">
-                <h1>Projects</h1>
-                
-                <div class="flex">
-                <div class="project-image">
-                    <img src="./images/cur.jpg">
-                </div>
-                <div class="content">
-                    <h2>Currency converter in Python </h2>
-                    This is an application that converts the currency of one country to another in seconds.
-                    It uses real time data from an API and its GUI is very simple to use.
-                    <br />
-                    <a 
-                    href="https://github.com/NidhiSharma1408/CURRENCY-CONVERTER" 
-                    >
-                    <i class="fab fa-github"></i>
-                    See the code.
-                     </a>
-                </div>  
-                </div>
-            </div>
-        <hr /><!--****************************************************************************************************-->
-            <div id="contact">
-                <h1>
-                    Contact me
-                </h1>   
-                <div class="contact-list">
-                    <a href="https://www.facebook.com/NidhiSharma1408/" target="_blank" class="contact-links">
-                        <i class="fab fa-facebook"></i> 
-                    </a>
-                    <a href="https://www.instagram.com/nidhi_siya/" target="_blank" class="contact-links">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/nidhisharma1408" target="_blank" class="contact-links">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/NidhiSharma1408" target="_blank" class="contact-links">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nidhisharmacsit@gmail.com" target="_blank" class="contact-links">
-                        <i class="far fa-envelope-open"></i>
-                    </a>
-                </div>
-             </div>
-             <!---*********************************************************************************************-->
-        </main>
-        <footer>
-            <p>
-                &copy; 2020 Nidhi Sharma
-            </p>
-            <p>&ldquo;If you want to shine like a sun, first burn like a sun.&rdquo; &mdash; Dr. APJ Abdul Kalam</p>
-        </footer>
-        <!--***************************************************************************************************-->
-</body>
+		<div class="container">
+			<div class="section" id="about">
+				<div class="sub-section">
+					<img
+						class="profile-pic"
+						src="./images/profile_pic.jpeg"
+						alt="Profile Picture of Nidhi Sharma"
+					/>
+					<div class="headline">
+						<h1 id="name">Nidhi Sharma</h1>
+						<h4>
+							Software Engineer | React, TypeScript, Python, C++ |
+							Full-Stack and AI-Assisted Development
+						</h4>
+					</div>
+				</div>
+
+				<div class="card">
+					<p>
+						I'm a frontend engineer at Gainsight PX, working mostly
+						in React and TypeScript.
+					</p>
+					<p>
+						Since August 2023 I've worked across seven production
+						applications, building things like dashboards with
+						drag-and-drop widgets and chart exports, a rich-text
+						editor integration, and a RAG-based chatbot for the
+						Knowledge Center Bot.
+					</p>
+					<p>
+						Recently I led a full revamp of the in-app hub editor
+						(KC Bot v2) and shipped it in a week, using Claude Code
+						throughout the build. I owned it end to end, including
+						the Playwright tests and manual QA. It has been in
+						production for two months with no bugs and no customer
+						escalations. On the way, I took the project from 300+
+						TypeScript errors to zero and from no tests to 85%+
+						coverage on the editor.
+					</p>
+					<p>
+						For eight sprints in a row I ranked in the top three
+						most productive engineers company-wide, measured on pull
+						requests, features shipped and bugs closed. I also join
+						customer calls and debug issues live with international
+						customers.
+					</p>
+
+					<p>
+						Before Gainsight, I interned on a C++ team at
+						GroundTruth, where I migrated a production system from
+						x86_64 to ARM64 on AWS Graviton. Most of that work was
+						debugging segmentation faults with GDB and building out
+						the build and CI tooling.
+					</p>
+					<p>
+						These days I'm also learning Java and building agent
+						workflows with MCP servers.
+					</p>
+				</div>
+			</div>
+
+			<div class="section" id="education">
+				<h1>Education</h1>
+				<div class="card sub-section">
+					<div class="education-item">
+						<div class="f-row">
+							<div>
+								<h3>Bachelor of Technology</h3>
+								<h4>
+									Computer Science and Information Technology
+								</h4>
+							</div>
+
+							<div>2019 - 2023</div>
+						</div>
+
+						<h5>Grade: 9 CGPA</h5>
+						<div>
+							Ajay Kumar Garg Engineering College, Ghaziabad
+						</div>
+					</div>
+
+					<div class="education-item">
+						<div class="f-row">
+							<h3>Senior Secondary (10+2)</h3>
+							<div>2018-2019</div>
+						</div>
+						<h5>Grade: 95%</h5>
+						<div>City Vocational Public School, Meerut</div>
+					</div>
+					<div class="education-item">
+						<div class="f-row">
+							<h3>High School (10th)</h3>
+							<div>2016-2017</div>
+						</div>
+						<h5>Grade: 9.6 CGPA</h5>
+						<div>City Vocation Public School, Meerut</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="section" id="skills">
+				<h1>Skills</h1>
+				<div class="card sub-section">
+					<div>
+						<h4>Programming Languages</h4>
+						C, C++, Python, Java, Javascript
+					</div>
+					<div>
+						<h4>Web Development</h4>
+						ReactJs, NodeJs, Django, Springboot, HTML, CSS and Media
+						Query for Static and Responsive web page development.
+					</div>
+					<div>
+						<h4>AI tools</h4>
+						Claude Code, Github Copilot, MCP, Skills, RAG
+					</div>
+					<div>
+						<h4>Others</h4>
+						SQL, Linux, Git, Docker, Jenkins, Jmeter
+					</div>
+					<div>
+						<h4>Subjects</h4>
+						OOPs, DSA, OS, DBMS
+					</div>
+				</div>
+			</div>
+
+			<div class="section" id="project">
+				<h1>Projects</h1>
+
+				<div class="grid">
+					<div class="card project">
+						<div class="project-image">
+							<img src="./images/face-recog.png" />
+						</div>
+						<div class="sub-section">
+							<h3>Face recognition system</h3>
+
+							<p>
+								An automated attendance system written in Python
+								utilising the machine learning libraries MTCNN
+								and VGGFace, with the GUI built using the
+								Tkinter toolkit.
+							</p>
+
+							<div class="project-view-options">
+								<div class="project-view-option">
+									<i class="fab fa-github"></i>
+									<a
+										href="https://github.com/NidhiSharma1408/vggface-recog"
+										target="_blank"
+									>
+										Open in Github
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card project">
+						<div class="project-image">
+							<img src="./images/trello.png" />
+						</div>
+						<div class="sub-section">
+							<h3>The Flow (Trello)</h3>
+
+							<p>
+								A fully responsive Trello-inspired project
+								management application built using React.js,
+								Django, Redux, and Material UI, featuring Kanban
+								boards, drag-and-drop task management,
+								authentication, team collaboration, user
+								profiles, and task tracking.
+							</p>
+
+							<div class="project-view-options">
+								<div class="project-view-option">
+									<i class="fab fa-github"></i>
+									<a
+										href="https://github.com/NidhiSharma1408/SmartLearn"
+										target="_blank"
+									>
+										Open in Github
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card project">
+						<div class="project-image">
+							<img src="./images/smartlearn.png" />
+						</div>
+						<div class="sub-section">
+							<h3>SmartLearn (Google Classroom)</h3>
+
+							<p>
+								An educational platform that enables teachers to
+								manage classrooms, assignments, quizzes,
+								attendance, and live classes while allowing
+								students to collaborate, resolve doubts, access
+								learning resources, organize tasks, and interact
+								through public interest-based forums.
+							</p>
+
+							<div class="project-view-options">
+								<div class="project-view-option">
+									<i class="fab fa-github"></i>
+									<a
+										href="https://github.com/NidhiSharma1408/SmartLearn"
+										target="_blank"
+									>
+										Open in Github
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card project">
+						<div class="project-image">
+							<img src="./images/spaceinvaders.png" />
+						</div>
+						<div class="sub-section">
+							<h3>Space Invaders Game</h3>
+
+							<p>
+								Space invader game created using HTML, CSS and
+								pure JavaScript. The game consists of 9 levels
+								with different difficulties. This is only for
+								playing on laptop or desktop.
+							</p>
+
+							<div class="project-view-options">
+								<div class="project-view-option">
+									<i class="fab fa-github"></i>
+									<a
+										href="https://github.com/NidhiSharma1408/space-invader"
+										target="_blank"
+									>
+										Open in Github
+									</a>
+								</div>
+
+								<div class="project-view-option">
+									<i class="fa fa-solid fa-rocket"></i>
+									<a
+										href="https://nidhisharma1408.github.io/space-invader/html/index.html"
+										target="_blank"
+										>Play</a
+									>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card project">
+						<div class="project-image">
+							<img src="./images/currency_converter.png" />
+						</div>
+						<div class="sub-section">
+							<h3>Currency converter in Python</h3>
+
+							<p>
+								This is an application that converts the
+								currency of one country to another in seconds.
+								It uses real time data from an API and its GUI
+								is very simple to use.
+							</p>
+
+							<div class="project-view-options">
+								<div class="project-view-option">
+									<i class="fab fa-github"></i>
+									<a
+										href="https://github.com/NidhiSharma1408/CURRENCY-CONVERTER"
+										target="_blank"
+									>
+										Open in Github
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<footer class="footer footer-bottom">
+			<div class="contact-list">
+				<a
+					href="https://www.linkedin.com/in/nidhisharma1408"
+					target="_blank"
+					class="contact-links"
+				>
+					<i class="fab fa-linkedin"></i>
+				</a>
+				<a
+					href="https://github.com/NidhiSharma1408"
+					target="_blank"
+					class="contact-links"
+				>
+					<i class="fab fa-github"></i>
+				</a>
+				<a
+					href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nidhisharmacsit@gmail.com"
+					target="_blank"
+					class="contact-links"
+				>
+					<i class="far fa-envelope-open"></i>
+				</a>
+			</div>
+
+			<div>
+				&ldquo;If you want to shine like a sun, first burn like a
+				sun.&rdquo; &mdash; Dr. APJ Abdul Kalam
+			</div>
+			<div>&copy; 2026 Nidhi Sharma</div>
+		</footer>
+	</body>
 </html>
