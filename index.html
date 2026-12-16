@@ -50,6 +50,7 @@
 			src="https://kit.fontawesome.com/f32393d376.js"
 			crossorigin="anonymous"
 		></script>
+		<script src="./js/effects.js" defer></script>
 		<script src="./js/render.js" defer></script>
 	</head>
 	<body>
@@ -169,6 +170,14 @@
 					<i class="fab fa-github" aria-hidden="true"></i> GitHub
 				</a>
 			</div>
+			<ul class="highlights" data-slot="highlights"></ul>
+		</template>
+
+		<template id="highlight-template">
+			<li>
+				<strong data-slot="value"></strong>
+				<span data-slot="label"></span>
+			</li>
 		</template>
 
 		<template id="experience-template">

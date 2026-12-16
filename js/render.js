@@ -70,7 +70,8 @@ function duration(start, end) {
 
 // The photo, name and tagline are already in index.html; refresh them from the data.
 function renderAbout(profile, contacts) {
-	const { name, tagline, subline, photo, photoAlt, about, resume } = profile;
+	const { name, tagline, subline, photo, photoAlt, about, resume, highlights } =
+		profile;
 	const section = document.getElementById("about");
 	const image = section.querySelector(".profile-pic");
 	image.src = photo;
@@ -89,6 +90,7 @@ function renderAbout(profile, contacts) {
 			resume: resume && { href: resume },
 			linkedin: link("linkedin"),
 			github: link("github"),
+			highlights: highlights?.map((item) => fill("highlight-template", item)),
 		}),
 	);
 }
@@ -214,6 +216,8 @@ async function loadPortfolio() {
 			throw new Error(`HTTP ${response.status}`);
 		}
 		render(await response.json());
+		startTimelineFill();
+		startNavHighlight();
 
 		// The browser tried to jump to the #section before it had its content.
 		// Wait for the web font first, as it changes the height of the text above.
@@ -224,6 +228,8 @@ async function loadPortfolio() {
 	} catch (error) {
 		console.error("Could not load the portfolio data:", error);
 		document.getElementById("load-error").hidden = false;
+	} finally {
+		document.body.classList.add("ready");
 	}
 }
 

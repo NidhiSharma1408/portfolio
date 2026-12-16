@@ -77,6 +77,12 @@ p {
 	border-radius: 4px;
 }
 
+/* Empty until the data arrives. Hiding them until then stops the footer and the
+   lower sections from showing near the top and then jumping down. */
+body:not(.ready) :is(main > .section:not(#about), .footer) {
+	visibility: hidden;
+}
+
 .navbar {
 	background-color: var(--bg-nav);
 	backdrop-filter: blur(8px);
@@ -558,6 +564,99 @@ span.company-logo {
 	.quote-role {
 		color: var(--text-muted);
 		font-size: 0.9rem;
+	}
+}
+
+.highlights {
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+	width: 100%;
+	max-width: 34rem;
+	margin: 1.5rem auto 0;
+	text-align: center;
+
+	li {
+		background-color: var(--bg-surface);
+		border: 1px solid var(--border-subtle);
+		border-radius: 12px;
+		padding: 0.75rem 0.5rem;
+	}
+
+	strong {
+		display: block;
+		color: var(--text-heading);
+		font-size: 1.5rem;
+		line-height: 1.25;
+	}
+
+	span {
+		display: block;
+		color: var(--text-muted);
+		font-size: 0.8rem;
+		line-height: 1.35;
+	}
+}
+
+/* rows that have not been scrolled to yet; see js/effects.js */
+.timeline.animate {
+	.timeline-row::before {
+		transition:
+			background-color 0.5s ease,
+			box-shadow 0.5s ease;
+	}
+
+	.timeline-row:not(.reached)::before {
+		background-color: var(--bg-surface);
+		box-shadow: inset 0 0 0 2px var(--color-secondary);
+	}
+
+	.what {
+		transition: border-color 0.5s ease;
+	}
+
+	.reached .what,
+	.timeline-row.reached {
+		border-left-color: var(--color-secondary);
+	}
+}
+
+/* the hand next to "Hi there!" waves on load and on hover.
+   Font Awesome swaps the <i> for an <svg>. */
+@media (prefers-reduced-motion: no-preference) {
+	.navbar-brand svg {
+		transform-origin: 60% 90%;
+		animation: wave 1.6s ease-in-out 0.6s;
+	}
+
+	/* "wave" stays in the list so it does not replay when the pointer leaves */
+	.navbar-brand a:hover svg {
+		animation:
+			wave 1.6s ease-in-out 0.6s,
+			wave-again 1.6s ease-in-out;
+	}
+}
+
+@keyframes wave {
+	20%,
+	60% {
+		transform: rotate(18deg);
+	}
+	40%,
+	80% {
+		transform: rotate(-10deg);
+	}
+}
+
+@keyframes wave-again {
+	20%,
+	60% {
+		transform: rotate(18deg);
+	}
+	40%,
+	80% {
+		transform: rotate(-10deg);
 	}
 }
 
