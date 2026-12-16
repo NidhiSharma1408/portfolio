@@ -338,6 +338,108 @@ textarea:focus {
 	width: 100%;
 }
 
+.timeline {
+	--date-column: 11rem;
+	width: 100%;
+	list-style: none;
+}
+
+.timeline-row {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--date-column) minmax(0, 1fr);
+}
+
+/* the dot on the line */
+.timeline-row::before {
+	content: "";
+	position: absolute;
+	top: 0.3rem;
+	left: calc(var(--date-column) + 1px);
+	transform: translateX(-50%);
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background-color: var(--color-primary);
+}
+
+.when {
+	padding-right: 1.25rem;
+	text-align: right;
+
+	p {
+		margin-bottom: 0;
+	}
+
+	.period {
+		color: var(--text-heading);
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.duration {
+		color: var(--text-muted);
+		font-size: 0.8rem;
+	}
+}
+
+.what {
+	border-left: 2px solid var(--border-subtle);
+	padding: 0 0 1.75rem 1.5rem;
+}
+
+.timeline-row:last-child .what {
+	padding-bottom: 0;
+}
+
+.role-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.9rem;
+
+	p {
+		margin-bottom: 0;
+	}
+
+	.company-name {
+		color: var(--text-heading);
+		font-weight: 500;
+	}
+
+	.company-location {
+		color: var(--text-muted);
+		font-size: 0.8rem;
+	}
+}
+
+.role-summary {
+	margin: 0.75rem 0 0.25rem;
+}
+
+.company-about {
+	color: var(--text-muted);
+	font-size: 0.85rem;
+	margin-bottom: 0;
+}
+
+.company-logo {
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border-radius: 8px;
+	object-fit: contain;
+}
+
+span.company-logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--color-accent);
+	color: var(--text-heading);
+	font-size: 1.375rem;
+	font-weight: 700;
+}
+
 .grid {
 	width: 100%;
 	display: grid;
@@ -427,6 +529,31 @@ textarea:focus {
 
 	.card {
 		padding: 1.25rem;
+	}
+
+	/* dates move above the details, with the line on the far left */
+	.timeline-row {
+		display: block;
+		padding-left: 1.1rem;
+		border-left: 2px solid var(--border-subtle);
+	}
+
+	.timeline-row::before {
+		left: -1px;
+	}
+
+	.when {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 0.6rem;
+		align-items: baseline;
+		padding: 0 0 0.5rem;
+		text-align: left;
+	}
+
+	.what {
+		border-left: 0;
+		padding-left: 0;
 	}
 
 	.profile-pic {

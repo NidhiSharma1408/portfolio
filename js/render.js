@@ -58,6 +58,81 @@ function educationItem({ title, field, years, grade, school }) {
 	);
 }
 
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+
+// Dates are "YYYY-MM" strings. An end of null means the role is current.
+function monthLabel(date) {
+	const [year, month] = date.split("-");
+	return `${MONTHS[month - 1]} ${year}`;
+}
+
+// Counts the first and last month, so Jan to May is 5 months.
+function duration(start, end) {
+	const [startYear, startMonth] = start.split("-").map(Number);
+	const now = new Date();
+	const [endYear, endMonth] = end
+		? end.split("-").map(Number)
+		: [now.getFullYear(), now.getMonth() + 1];
+	const total = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+	const years = Math.floor(total / 12);
+	const months = total % 12;
+
+	return [
+		years && `${years} ${years === 1 ? "yr" : "yrs"}`,
+		months && `${months} ${months === 1 ? "mo" : "mos"}`,
+	]
+		.filter(Boolean)
+		.join(" ");
+}
+
+function period({ start, end }) {
+	const to = end ? monthLabel(end) : "Present";
+	return el(
+		"div",
+		{ class: "when" },
+		el("p", { class: "period" }, `${monthLabel(start)} – ${to}`),
+		el("p", { class: "duration" }, duration(start, end)),
+	);
+}
+
+// The role is the heading; the company sits under it.
+function roleHeader({ title, company, logo, location }) {
+	return el(
+		"div",
+		{ class: "role-head" },
+		// Companies without a logo file get their first letter instead.
+		logo
+			? el("img", { class: "company-logo", src: logo, alt: "" })
+			: el(
+					"span",
+					{ class: "company-logo", "aria-hidden": "true" },
+					company[0],
+				),
+		el(
+			"div",
+			{},
+			el("h3", {}, title),
+			el("p", { class: "company-name" }, company),
+			el("p", { class: "company-location" }, location),
+		),
+	);
+}
+
+function experienceItem(job) {
+	return el(
+		"li",
+		{ class: "timeline-row" },
+		period(job),
+		el(
+			"div",
+			{ class: "what" },
+			roleHeader(job),
+			el("p", { class: "role-summary" }, job.summary),
+			job.about && el("p", { class: "company-about" }, job.about),
+		),
+	);
+}
+
 function skillGroup({ title, items }) {
 	return el(
 		"div",
@@ -127,6 +202,9 @@ function contactLink({ type, label, url }) {
 
 function render(data) {
 	renderAbout(data.profile);
+	document
+		.getElementById("experience-list")
+		.append(...data.experience.map(experienceItem));
 	document
 		.getElementById("education-list")
 		.append(...data.education.map(educationItem));

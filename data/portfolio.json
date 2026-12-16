@@ -5,14 +5,50 @@
 		"photo": "./images/profile_pic.jpeg",
 		"photoAlt": "Profile Picture of Nidhi Sharma",
 		"about": [
-			"I'm a frontend engineer at Gainsight PX, working mostly in React and TypeScript.",
-			"Since August 2023 I've worked across seven production applications, building things like dashboards with drag-and-drop widgets and chart exports, a rich-text editor integration, and a RAG-based chatbot for the Knowledge Center Bot.",
-			"Recently I led a full revamp of the in-app hub editor (KC Bot v2) and shipped it in a week, using Claude Code throughout the build. I owned it end to end, including the Playwright tests and manual QA. It has been in production for two months with no bugs and no customer escalations. On the way, I took the project from 300+ TypeScript errors to zero and from no tests to 85%+ coverage on the editor.",
-			"For eight sprints in a row I ranked in the top three most productive engineers company-wide, measured on pull requests, features shipped and bugs closed. I also join customer calls and debug issues live with international customers.",
-			"Before Gainsight, I interned on a C++ team at GroundTruth, where I migrated a production system from x86_64 to ARM64 on AWS Graviton. Most of that work was debugging segmentation faults with GDB and building out the build and CI tooling.",
-			"These days I'm also learning Java and building agent workflows with MCP servers."
+			"I'm a frontend engineer at Gainsight PX, working mostly in React and TypeScript. I like owning features end to end, from the first build to debugging live with customers. These days I'm also learning Java and building agent workflows with MCP servers."
 		]
 	},
+	"experience": [
+		{
+			"company": "Gainsight",
+			"logo": "./images/logos/gainsight-px.jpg",
+			"about": "Customer success software that helps businesses keep and grow their customers.",
+			"location": "Full-time · Bengaluru, India · On-site",
+			"title": "Software Engineer",
+			"start": "2023-08",
+			"end": null,
+			"summary": "I build and own React and TypeScript features; recently rebuilt the in-app hub editor in a week, with 85%+ test coverage."
+		},
+		{
+			"company": "GroundTruth",
+			"logo": "./images/logos/groundtruth.jpg",
+			"about": "Location-based advertising platform that measures whether ads lead to store visits.",
+			"location": "Internship · Gurugram, India · Remote",
+			"title": "Software Engineer Intern",
+			"start": "2023-01",
+			"end": "2023-05",
+			"summary": "Worked on a C++ service: platform migration, dependency upgrades, builds and debugging."
+		},
+		{
+			"company": "Signimus Technologies",
+			"logo": "./images/logos/signimus.png",
+			"about": "Web and mobile software development company based in Indore.",
+			"location": "Internship · Remote",
+			"title": "Django Developer",
+			"start": "2021-06",
+			"end": "2021-07",
+			"summary": "Built back-end features in Django and deployed them on AWS."
+		},
+		{
+			"company": "Prixled",
+			"logo": "./images/logos/prixled.png",
+			"location": "Internship · India",
+			"title": "Django Developer",
+			"start": "2020-12",
+			"end": "2021-01",
+			"summary": "Built real-time chat and payment features on a Django back end."
+		}
+	],
 	"education": [
 		{
 			"title": "Bachelor of Technology",
@@ -36,23 +72,27 @@
 	],
 	"skills": [
 		{
-			"title": "Programming Languages",
-			"items": "C, C++, Python, Java, JavaScript, TypeScript"
+			"title": "Languages",
+			"items": "TypeScript, JavaScript, Python, C++, Java, C"
 		},
 		{
-			"title": "Web Development",
-			"items": "React.js, Node.js, Django, Springboot, HTML, CSS and Media Query for Static and Responsive web page development."
+			"title": "Frontend",
+			"items": "React, Redux, Material UI, HTML, CSS, Responsive Design"
 		},
 		{
-			"title": "AI tools",
-			"items": "Claude Code, GitHub Copilot, MCP, Skills, RAG"
+			"title": "Backend",
+			"items": "Node.js, Django, Spring Boot, SQL"
 		},
 		{
-			"title": "Others",
-			"items": "SQL, Linux, Git, Docker, Jenkins, Jmeter"
+			"title": "AI",
+			"items": "Claude Code, GitHub Copilot, MCP, Agent Skills, RAG"
 		},
 		{
-			"title": "Subjects",
+			"title": "Testing and tools",
+			"items": "Playwright, Git, Linux, Docker, Jenkins, JMeter"
+		},
+		{
+			"title": "Courses",
 			"items": "OOPs, DSA, OS, DBMS"
 		}
 	],
