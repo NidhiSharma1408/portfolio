@@ -50,6 +50,25 @@ function startNavHighlight() {
 	update();
 }
 
+// The sun / moon button. The starting theme is set by the script in <head>.
+const themeToggle = document.getElementById("theme-toggle");
+const showThemeState = () =>
+	themeToggle.setAttribute(
+		"aria-pressed",
+		document.documentElement.dataset.theme === "dark",
+	);
+themeToggle.addEventListener("click", () => {
+	const root = document.documentElement;
+	root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+	showThemeState();
+	try {
+		localStorage.setItem("theme", root.dataset.theme);
+	} catch {
+		// private windows may refuse; the button still works for this visit
+	}
+});
+showThemeState();
+
 // For anyone who opens the browser tools.
 console.log(
 	"%cHi there! 👋",

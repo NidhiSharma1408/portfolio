@@ -16,6 +16,29 @@
 	--text-body: #4f3c2f;
 	--text-muted: #786253;
 	--border-subtle: rgba(192, 146, 173, 0.4);
+	--text-on-primary: #ffffff;
+	--photo-glow: rgba(248, 190, 215, 0.55);
+	color-scheme: light;
+}
+
+/* the same palette by night: cocoa and dusty pink */
+:root[data-theme="dark"] {
+	--bg-main: #1f1713;
+	--bg-surface: #2b211c;
+	--bg-nav: rgba(74, 44, 58, 0.55);
+	--color-primary: #d9b89c;
+	--color-primary-hover: #e8ccb4;
+	--color-secondary: #a87b95;
+	--color-secondary-hover: #bd8fa9;
+	--color-accent: #5a3446;
+
+	--text-heading: #f6e7da;
+	--text-body: #e3d1c3;
+	--text-muted: #bba596;
+	--border-subtle: rgba(192, 146, 173, 0.3);
+	--text-on-primary: #2b1d14;
+	--photo-glow: rgba(90, 52, 70, 0.55);
+	color-scheme: dark;
 }
 
 * {
@@ -95,6 +118,35 @@ body:not(.ready) :is(main > .section:not(#about), .footer) {
 	z-index: 100;
 }
 
+.theme-toggle {
+	flex: none;
+	align-self: center;
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin: 0 0.5rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--text-heading);
+	cursor: pointer;
+
+	.fa-sun {
+		display: none;
+	}
+}
+
+:root[data-theme="dark"] .theme-toggle {
+	.fa-sun {
+		display: inline-block;
+	}
+
+	.fa-moon {
+		display: none;
+	}
+}
+
 .navbar-brand {
 	color: var(--text-heading);
 	font-size: 1.25rem;
@@ -163,7 +215,7 @@ a:hover {
 /* Primary CTA Button */
 .btn-primary {
 	background-color: var(--color-primary);
-	color: #ffffff;
+	color: var(--text-on-primary);
 }
 
 .btn-primary:hover {
@@ -226,10 +278,10 @@ textarea:focus {
 	border-radius: 50%;
 	object-fit: cover;
 
-	border: 3px solid #fbebda;
+	border: 3px solid var(--bg-main);
 	box-shadow:
-		0 0 0 3px #c092ad,
-		0 12px 24px rgba(248, 190, 215, 0.55);
+		0 0 0 3px var(--color-secondary),
+		0 12px 24px var(--photo-glow);
 }
 
 .footer {
@@ -237,7 +289,7 @@ textarea:focus {
 	align-items: center;
 	flex-direction: column;
 	gap: 1em;
-	background-color: rgba(248, 190, 215, 0.25);
+	background-color: var(--bg-nav);
 	border-top: 1px solid var(--border-subtle);
 	color: var(--text-body);
 	margin-top: 4rem;
@@ -328,7 +380,7 @@ textarea:focus {
 
 /* the general link hover style would make this text dark on brown */
 a.btn-primary:hover {
-	color: #ffffff;
+	color: var(--text-on-primary);
 }
 
 .section {
@@ -780,6 +832,23 @@ span.company-logo {
 }
 
 /* Mobile */
+/* narrow tablets: makes room for five links and the theme button */
+@media (max-width: 699px) {
+	.nav-item a {
+		gap: 0.35em;
+		padding-inline: 0.25rem;
+		font-size: 0.85rem;
+	}
+
+	.navbar-brand {
+		font-size: 0.9rem;
+	}
+
+	.theme-toggle {
+		margin: 0 0.35rem;
+	}
+}
+
 @media (max-width: 599px) {
 	h1,
 	.section-title {
@@ -872,6 +941,12 @@ span.company-logo {
 
 	.navbar-brand {
 		font-size: 0.75rem;
+	}
+
+	.theme-toggle {
+		width: 1.9rem;
+		height: 1.9rem;
+		margin: 0 0.25rem;
 	}
 
 	.footer {

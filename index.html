@@ -36,6 +36,17 @@
 			content="Nidhi Sharma, Software Engineer: React, TypeScript, Python, C++"
 		/>
 		<meta name="twitter:card" content="summary_large_image" />
+		<!-- Set the theme before the page is drawn, so it does not flash light first. -->
+		<script>
+			let theme;
+			try {
+				theme = localStorage.getItem("theme");
+			} catch {}
+			theme ||= matchMedia("(prefers-color-scheme: dark)").matches
+				? "dark"
+				: "light";
+			document.documentElement.dataset.theme = theme;
+		</script>
 		<link
 			rel="stylesheet"
 			type="text/css"
@@ -84,6 +95,15 @@
 					Projects</a
 				>
 			</div>
+			<button
+				type="button"
+				class="theme-toggle"
+				id="theme-toggle"
+				aria-label="Dark mode"
+			>
+				<i class="fa-solid fa-moon" aria-hidden="true"></i>
+				<i class="fa-solid fa-sun" aria-hidden="true"></i>
+			</button>
 		</nav>
 
 		<main class="container">
