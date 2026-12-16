@@ -73,27 +73,148 @@
 	"skills": [
 		{
 			"title": "Languages",
-			"items": "TypeScript, JavaScript, Python, C++, Java, C"
+			"items": [
+				{
+					"name": "TypeScript",
+					"icon": "fa-brands fa-typescript"
+				},
+				{
+					"name": "JavaScript",
+					"icon": "fa-brands fa-js"
+				},
+				{
+					"name": "Python",
+					"icon": "fa-brands fa-python"
+				},
+				{
+					"name": "C++",
+					"icon": "./images/icons/cplusplus.svg"
+				},
+				{
+					"name": "Java",
+					"icon": "fa-brands fa-java"
+				},
+				{
+					"name": "C",
+					"icon": "./images/icons/c.svg"
+				}
+			]
 		},
 		{
 			"title": "Frontend",
-			"items": "React, Redux, Material UI, HTML, CSS, Responsive Design"
+			"items": [
+				{
+					"name": "React",
+					"icon": "fa-brands fa-react"
+				},
+				{
+					"name": "Redux",
+					"icon": "./images/icons/redux.svg"
+				},
+				{
+					"name": "Material UI",
+					"icon": "./images/icons/mui.svg"
+				},
+				{
+					"name": "HTML",
+					"icon": "fa-brands fa-html5"
+				},
+				{
+					"name": "CSS",
+					"icon": "fa-brands fa-css3-alt"
+				},
+				{
+					"name": "Responsive Design"
+				}
+			]
 		},
 		{
 			"title": "Backend",
-			"items": "Node.js, Django, Spring Boot, SQL"
+			"items": [
+				{
+					"name": "Node.js",
+					"icon": "fa-brands fa-node-js"
+				},
+				{
+					"name": "Django",
+					"icon": "./images/icons/django.svg"
+				},
+				{
+					"name": "Spring Boot",
+					"icon": "./images/icons/springboot.svg"
+				},
+				{
+					"name": "SQL",
+					"icon": "fa-solid fa-database"
+				}
+			]
 		},
 		{
 			"title": "AI",
-			"items": "Claude Code, GitHub Copilot, MCP, Agent Skills, RAG"
+			"items": [
+				{
+					"name": "Claude Code",
+					"icon": "fa-brands fa-claude"
+				},
+				{
+					"name": "GitHub Copilot",
+					"icon": "fa-brands fa-copilot"
+				},
+				{
+					"name": "MCP",
+					"icon": "./images/icons/modelcontextprotocol.svg"
+				},
+				{
+					"name": "Agent Skills"
+				},
+				{
+					"name": "RAG"
+				}
+			]
 		},
 		{
 			"title": "Testing and tools",
-			"items": "Playwright, Git, Linux, Docker, Jenkins, JMeter"
+			"items": [
+				{
+					"name": "Playwright"
+				},
+				{
+					"name": "Git",
+					"icon": "fa-brands fa-git-alt"
+				},
+				{
+					"name": "Linux",
+					"icon": "fa-brands fa-linux"
+				},
+				{
+					"name": "Docker",
+					"icon": "fa-brands fa-docker"
+				},
+				{
+					"name": "Jenkins",
+					"icon": "fa-brands fa-jenkins"
+				},
+				{
+					"name": "JMeter"
+				}
+			]
 		},
 		{
 			"title": "Courses",
-			"items": "OOPs, DSA, OS, DBMS"
+			"items": [
+				{
+					"name": "OOPs"
+				},
+				{
+					"name": "DSA"
+				},
+				{
+					"name": "OS"
+				},
+				{
+					"name": "DBMS"
+				}
+			]
 		}
 	],
 	"projects": [

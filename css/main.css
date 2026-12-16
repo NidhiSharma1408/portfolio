@@ -326,6 +326,43 @@ textarea:focus {
 	margin-bottom: 0;
 }
 
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		border: 1px solid var(--border-subtle);
+		border-radius: 999px;
+		padding: 0.25rem 0.8rem;
+		color: var(--text-heading);
+		font-size: 0.875rem;
+	}
+
+	/* Font Awesome swaps each <i> for an <svg> */
+	i,
+	svg {
+		color: var(--color-primary);
+	}
+
+	.svg-icon {
+		width: 1em;
+		height: 1em;
+		background-color: var(--color-primary);
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-position: center;
+		mask-position: center;
+		-webkit-mask-size: contain;
+		mask-size: contain;
+	}
+}
+
 .f-row {
 	display: flex;
 	flex-wrap: wrap;

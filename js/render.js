@@ -133,12 +133,30 @@ function experienceItem(job) {
 	);
 }
 
+// An icon is either Font Awesome classes or the path of a local .svg file.
+// Local files are used as a mask, so they take the text colour like the others.
+function skillIcon(source) {
+	if (!source.endsWith(".svg")) {
+		return icon(source);
+	}
+	const mask = `url("${source}")`;
+	return el("span", {
+		class: "svg-icon",
+		"aria-hidden": "true",
+		style: `-webkit-mask-image: ${mask}; mask-image: ${mask}`,
+	});
+}
+
+function skillChip({ name, icon: source }) {
+	return el("li", {}, source && skillIcon(source), name);
+}
+
 function skillGroup({ title, items }) {
 	return el(
 		"div",
 		{},
 		el("h3", { class: "skill-title" }, title),
-		items,
+		el("ul", { class: "chips" }, ...items.map(skillChip)),
 	);
 }
 
