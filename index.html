@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -11,7 +11,6 @@
 			media="screen"
 			href="./css/main.css"
 		/>
-		<script src="main.js"></script>
 		<!-- <script
 			src="https://kit.fontawesome.com/0963438a4d.js"
 			crossorigin="anonymous"
@@ -22,30 +21,33 @@
 		></script>
 	</head>
 	<body>
-		<nav class="navbar">
+		<nav class="navbar" aria-label="Main">
 			<div class="nav-item navbar-brand">
 				<a class="nav-link" href="index.html"
-					><i class="fa-solid fa-hand-wave"></i>Hi there!</a
+					><i class="fa-solid fa-hand" aria-hidden="true"></i>Hi
+					there!</a
 				>
 			</div>
 			<div class="nav-item">
 				<a class="nav-link" href="#education"
-					><i class="fas fa-university"></i> Education
+					><i class="fas fa-university" aria-hidden="true"></i>
+					Education
 				</a>
 			</div>
 			<div class="nav-item">
 				<a class="nav-link" href="#skills"
-					><i class="fas fa-star"></i> Skills</a
+					><i class="fas fa-star" aria-hidden="true"></i> Skills</a
 				>
 			</div>
 			<div class="nav-item">
 				<a class="nav-link" href="#project"
-					><i class="fas fa-laptop-code"></i> Projects</a
+					><i class="fas fa-laptop-code" aria-hidden="true"></i>
+					Projects</a
 				>
 			</div>
 		</nav>
 
-		<div class="container">
+		<main class="container">
 			<div class="section" id="about">
 				<div class="sub-section">
 					<img
@@ -55,10 +57,10 @@
 					/>
 					<div class="headline">
 						<h1 id="name">Nidhi Sharma</h1>
-						<h4>
+						<p class="tagline">
 							Software Engineer | React, TypeScript, Python, C++ |
 							Full-Stack and AI-Assisted Development
-						</h4>
+						</p>
 					</div>
 				</div>
 
@@ -107,21 +109,21 @@
 			</div>
 
 			<div class="section" id="education">
-				<h1>Education</h1>
+				<h2 class="section-title">Education</h2>
 				<div class="card sub-section">
 					<div class="education-item">
 						<div class="f-row">
 							<div>
 								<h3>Bachelor of Technology</h3>
-								<h4>
+								<p class="degree-field">
 									Computer Science and Information Technology
-								</h4>
+								</p>
 							</div>
 
 							<div>2019 - 2023</div>
 						</div>
 
-						<h5>Grade: 9 CGPA</h5>
+						<p class="grade">Grade: 9 CGPA</p>
 						<div>
 							Ajay Kumar Garg Engineering College, Ghaziabad
 						</div>
@@ -132,7 +134,7 @@
 							<h3>Senior Secondary (10+2)</h3>
 							<div>2018-2019</div>
 						</div>
-						<h5>Grade: 95%</h5>
+						<p class="grade">Grade: 95%</p>
 						<div>City Vocational Public School, Meerut</div>
 					</div>
 					<div class="education-item">
@@ -140,46 +142,50 @@
 							<h3>High School (10th)</h3>
 							<div>2016-2017</div>
 						</div>
-						<h5>Grade: 9.6 CGPA</h5>
-						<div>City Vocation Public School, Meerut</div>
+						<p class="grade">Grade: 9.6 CGPA</p>
+						<div>City Vocational Public School, Meerut</div>
 					</div>
 				</div>
 			</div>
 
 			<div class="section" id="skills">
-				<h1>Skills</h1>
+				<h2 class="section-title">Skills</h2>
 				<div class="card sub-section">
 					<div>
-						<h4>Programming Languages</h4>
-						C, C++, Python, Java, Javascript
+						<h3 class="skill-title">Programming Languages</h3>
+						C, C++, Python, Java, JavaScript, TypeScript
 					</div>
 					<div>
-						<h4>Web Development</h4>
-						ReactJs, NodeJs, Django, Springboot, HTML, CSS and Media
-						Query for Static and Responsive web page development.
+						<h3 class="skill-title">Web Development</h3>
+						React.js, Node.js, Django, Springboot, HTML, CSS and
+						Media Query for Static and Responsive web page
+						development.
 					</div>
 					<div>
-						<h4>AI tools</h4>
-						Claude Code, Github Copilot, MCP, Skills, RAG
+						<h3 class="skill-title">AI tools</h3>
+						Claude Code, GitHub Copilot, MCP, Skills, RAG
 					</div>
 					<div>
-						<h4>Others</h4>
+						<h3 class="skill-title">Others</h3>
 						SQL, Linux, Git, Docker, Jenkins, Jmeter
 					</div>
 					<div>
-						<h4>Subjects</h4>
+						<h3 class="skill-title">Subjects</h3>
 						OOPs, DSA, OS, DBMS
 					</div>
 				</div>
 			</div>
 
 			<div class="section" id="project">
-				<h1>Projects</h1>
+				<h2 class="section-title">Projects</h2>
 
 				<div class="grid">
 					<div class="card project">
 						<div class="project-image">
-							<img src="./images/face-recog.png" />
+							<img
+								src="./images/face-recog.webp"
+								alt="Face recognition attendance system showing a recognised student and the list of attendance marked today"
+							/>
 						</div>
 						<div class="sub-section">
 							<h3>Face recognition system</h3>
@@ -193,12 +199,16 @@
 
 							<div class="project-view-options">
 								<div class="project-view-option">
-									<i class="fab fa-github"></i>
+									<i
+										class="fab fa-github"
+										aria-hidden="true"
+									></i>
 									<a
 										href="https://github.com/NidhiSharma1408/vggface-recog"
+										aria-label="Open in GitHub: Face recognition system"
 										target="_blank"
 									>
-										Open in Github
+										Open in GitHub
 									</a>
 								</div>
 							</div>
@@ -206,7 +216,10 @@
 					</div>
 					<div class="card project">
 						<div class="project-image">
-							<img src="./images/trello.png" />
+							<img
+								src="./images/trello.webp"
+								alt="The Flow dashboard showing favourite, personal and team boards"
+							/>
 						</div>
 						<div class="sub-section">
 							<h3>The Flow (Trello)</h3>
@@ -222,12 +235,16 @@
 
 							<div class="project-view-options">
 								<div class="project-view-option">
-									<i class="fab fa-github"></i>
+									<i
+										class="fab fa-github"
+										aria-hidden="true"
+									></i>
 									<a
-										href="https://github.com/NidhiSharma1408/SmartLearn"
+										href="https://github.com/NidhiSharma1408/TrelloClone"
+										aria-label="Open in GitHub: The Flow (Trello)"
 										target="_blank"
 									>
-										Open in Github
+										Open in GitHub
 									</a>
 								</div>
 							</div>
@@ -235,7 +252,10 @@
 					</div>
 					<div class="card project">
 						<div class="project-image">
-							<img src="./images/smartlearn.png" />
+							<img
+								src="./images/smartlearn.webp"
+								alt="SmartLearn mobile app screens showing classrooms and assignments"
+							/>
 						</div>
 						<div class="sub-section">
 							<h3>SmartLearn (Google Classroom)</h3>
@@ -251,12 +271,16 @@
 
 							<div class="project-view-options">
 								<div class="project-view-option">
-									<i class="fab fa-github"></i>
+									<i
+										class="fab fa-github"
+										aria-hidden="true"
+									></i>
 									<a
 										href="https://github.com/NidhiSharma1408/SmartLearn"
+										aria-label="Open in GitHub: SmartLearn (Google Classroom)"
 										target="_blank"
 									>
-										Open in Github
+										Open in GitHub
 									</a>
 								</div>
 							</div>
@@ -264,7 +288,10 @@
 					</div>
 					<div class="card project">
 						<div class="project-image">
-							<img src="./images/spaceinvaders.png" />
+							<img
+								src="./images/spaceinvaders.webp"
+								alt="Space Invaders gameplay with a spaceship firing at rows of alien ships"
+							/>
 						</div>
 						<div class="sub-section">
 							<h3>Space Invaders Game</h3>
@@ -278,19 +305,27 @@
 
 							<div class="project-view-options">
 								<div class="project-view-option">
-									<i class="fab fa-github"></i>
+									<i
+										class="fab fa-github"
+										aria-hidden="true"
+									></i>
 									<a
 										href="https://github.com/NidhiSharma1408/space-invader"
+										aria-label="Open in GitHub: Space Invaders Game"
 										target="_blank"
 									>
-										Open in Github
+										Open in GitHub
 									</a>
 								</div>
 
 								<div class="project-view-option">
-									<i class="fa fa-solid fa-rocket"></i>
+									<i
+										class="fa fa-solid fa-rocket"
+										aria-hidden="true"
+									></i>
 									<a
 										href="https://nidhisharma1408.github.io/space-invader/html/index.html"
+										aria-label="Play Space Invaders Game"
 										target="_blank"
 										>Play</a
 									>
@@ -300,7 +335,10 @@
 					</div>
 					<div class="card project">
 						<div class="project-image">
-							<img src="./images/currency_converter.png" />
+							<img
+								src="./images/currency_converter.webp"
+								alt="Currency converter window converting US dollars to Indian rupees"
+							/>
 						</div>
 						<div class="sub-section">
 							<h3>Currency converter in Python</h3>
@@ -314,12 +352,16 @@
 
 							<div class="project-view-options">
 								<div class="project-view-option">
-									<i class="fab fa-github"></i>
+									<i
+										class="fab fa-github"
+										aria-hidden="true"
+									></i>
 									<a
 										href="https://github.com/NidhiSharma1408/CURRENCY-CONVERTER"
+										aria-label="Open in GitHub: Currency converter in Python"
 										target="_blank"
 									>
-										Open in Github
+										Open in GitHub
 									</a>
 								</div>
 							</div>
@@ -327,30 +369,33 @@
 					</div>
 				</div>
 			</div>
-		</div>
+		</main>
 
 		<footer class="footer footer-bottom">
 			<div class="contact-list">
 				<a
 					href="https://www.linkedin.com/in/nidhisharma1408"
+					aria-label="LinkedIn profile"
 					target="_blank"
 					class="contact-links"
 				>
-					<i class="fab fa-linkedin"></i>
+					<i class="fab fa-linkedin" aria-hidden="true"></i>
 				</a>
 				<a
 					href="https://github.com/NidhiSharma1408"
+					aria-label="GitHub profile"
 					target="_blank"
 					class="contact-links"
 				>
-					<i class="fab fa-github"></i>
+					<i class="fab fa-github" aria-hidden="true"></i>
 				</a>
 				<a
 					href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nidhisharmacsit@gmail.com"
+					aria-label="Send an email"
 					target="_blank"
 					class="contact-links"
 				>
-					<i class="far fa-envelope-open"></i>
+					<i class="far fa-envelope-open" aria-hidden="true"></i>
 				</a>
 			</div>
 
