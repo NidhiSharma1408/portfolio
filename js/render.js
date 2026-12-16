@@ -34,27 +34,35 @@ function renderAbout({ name, tagline, photo, photoAlt, about }) {
 	);
 }
 
-function educationItem({ title, field, years, grade, school }) {
-	const heading = el("h3", {}, title);
-
+function educationItem({ title, field, years, grade, school, logo }) {
 	return el(
-		"div",
-		{ class: "education-item" },
+		"li",
+		{ class: "timeline-row" },
+		el("div", { class: "when" }, el("p", { class: "period" }, years)),
 		el(
 			"div",
-			{ class: "f-row" },
-			field
-				? el(
-						"div",
-						{},
-						heading,
-						el("p", { class: "degree-field" }, field),
-					)
-				: heading,
-			el("div", {}, years),
+			{ class: "what" },
+			el(
+				"div",
+				{ class: "role-head education-head" },
+				// Schools without a logo file get a graduation cap.
+				logo
+					? el("img", { class: "company-logo", src: logo, alt: "" })
+					: el(
+							"span",
+							{ class: "company-logo", "aria-hidden": "true" },
+							icon("fa-solid fa-graduation-cap"),
+						),
+				el(
+					"div",
+					{ class: "education-text" },
+					el("h3", {}, title),
+					field && el("p", { class: "company-name" }, field),
+					el("p", {}, school),
+				),
+				el("span", { class: "grade-chip" }, grade),
+			),
 		),
-		el("p", { class: "grade" }, `Grade: ${grade}`),
-		el("div", {}, school),
 	);
 }
 
