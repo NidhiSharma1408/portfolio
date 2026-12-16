@@ -1,4 +1,5 @@
-// Builds the page sections from data/portfolio.json.
+// Fills the page with data/portfolio.json.
+// The HTML of each block is in a <template> in index.html.
 // All values are inserted as text or attributes, never parsed as HTML.
 
 const CONTACT_ICONS = {
@@ -7,97 +8,38 @@ const CONTACT_ICONS = {
 	email: "far fa-envelope-open",
 };
 
-// el("p", { class: "grade" }, "text", childNode) -> <p class="grade">…</p>
-function el(tag, attributes = {}, ...children) {
-	const node = document.createElement(tag);
-	for (const [name, value] of Object.entries(attributes)) {
-		node.setAttribute(name, value);
+// Copies a template and fills each data-slot element with the value of that name:
+//   text                  -> added as text
+//   list of elements      -> added inside
+//   { href, src, text… }  -> set as attributes ("text" is added as text)
+//   true                  -> element kept as it is
+//   nothing               -> element removed
+function fill(templateId, values) {
+	const copy = document.getElementById(templateId).content.cloneNode(true);
+
+	for (const element of copy.querySelectorAll("[data-slot]")) {
+		const value = values[element.dataset.slot];
+		element.removeAttribute("data-slot");
+
+		if (!value) {
+			element.remove();
+		} else if (typeof value === "string") {
+			element.append(value);
+		} else if (Array.isArray(value)) {
+			element.append(...value);
+		} else if (value !== true) {
+			const { text, ...attributes } = value;
+			for (const [name, attribute] of Object.entries(attributes)) {
+				element.setAttribute(name, attribute);
+			}
+			element.append(text ?? "");
+		}
 	}
-	node.append(...children.filter(Boolean));
-	return node;
+
+	return copy;
 }
 
-function icon(classes) {
-	return el("i", { class: classes, "aria-hidden": "true" });
-}
-
-// The photo, name and tagline are already in index.html; refresh them from the data.
-function renderAbout(profile, contacts) {
-	const { name, tagline, subline, photo, photoAlt, about, resume } = profile;
-	const section = document.getElementById("about");
-	const image = section.querySelector(".profile-pic");
-	image.src = photo;
-	image.alt = photoAlt;
-	document.getElementById("name").textContent = name;
-	section.querySelector(".tagline").textContent = tagline;
-	section.querySelector(".subline").textContent = subline;
-	section.append(
-		el(
-			"div",
-			{ class: "about-text" },
-			...about.map((text) => el("p", {}, text)),
-		),
-		el(
-			"div",
-			{ class: "about-actions" },
-			resume &&
-				el(
-					"a",
-					{ class: "btn btn-primary", href: resume, target: "_blank" },
-					icon("fa-solid fa-file-lines"),
-					" Resume",
-				),
-			profileButton(contacts, "linkedin", "LinkedIn", "btn-outline"),
-			profileButton(contacts, "github", "GitHub", "btn-outline"),
-		),
-	);
-}
-
-// A button in the top section for one of the entries in "contacts".
-function profileButton(contacts, type, text, style) {
-	const contact = contacts.find((item) => item.type === type);
-	return (
-		contact &&
-		el(
-			"a",
-			{ class: `btn ${style}`, href: contact.url, target: "_blank" },
-			icon(CONTACT_ICONS[type]),
-			` ${text}`,
-		)
-	);
-}
-
-function educationItem({ title, field, years, grade, school, logo }) {
-	return el(
-		"li",
-		{ class: "timeline-row" },
-		el("div", { class: "when" }, el("p", { class: "period" }, years)),
-		el(
-			"div",
-			{ class: "what" },
-			el(
-				"div",
-				{ class: "role-head education-head" },
-				// Schools without a logo file get a graduation cap.
-				logo
-					? el("img", { class: "company-logo", src: logo, alt: "" })
-					: el(
-							"span",
-							{ class: "company-logo", "aria-hidden": "true" },
-							icon("fa-solid fa-graduation-cap"),
-						),
-				el(
-					"div",
-					{ class: "education-text" },
-					el("h3", {}, title),
-					field && el("p", { class: "company-name" }, field),
-					el("p", {}, school),
-				),
-				el("span", { class: "grade-chip" }, grade),
-			),
-		),
-	);
-}
+const paragraph = (text) => fill("paragraph-template", { text });
 
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 
@@ -126,152 +68,113 @@ function duration(start, end) {
 		.join(" ");
 }
 
-function period({ start, end }) {
+// The photo, name and tagline are already in index.html; refresh them from the data.
+function renderAbout(profile, contacts) {
+	const { name, tagline, subline, photo, photoAlt, about, resume } = profile;
+	const section = document.getElementById("about");
+	const image = section.querySelector(".profile-pic");
+	image.src = photo;
+	image.alt = photoAlt;
+	document.getElementById("name").textContent = name;
+	section.querySelector(".tagline").textContent = tagline;
+	section.querySelector(".subline").textContent = subline;
+
+	const link = (type) => {
+		const contact = contacts.find((item) => item.type === type);
+		return contact && { href: contact.url };
+	};
+	section.append(
+		fill("about-template", {
+			about: about.map(paragraph),
+			resume: resume && { href: resume },
+			linkedin: link("linkedin"),
+			github: link("github"),
+		}),
+	);
+}
+
+function experienceItem({ start, end, logo, company, ...job }) {
 	const to = end ? monthLabel(end) : "Present";
-	return el(
-		"div",
-		{ class: "when" },
-		el("p", { class: "period" }, `${monthLabel(start)} – ${to}`),
-		el("p", { class: "duration" }, duration(start, end)),
-	);
+	return fill("experience-template", {
+		...job,
+		period: `${monthLabel(start)} – ${to}`,
+		duration: duration(start, end),
+		logo: logo && { src: logo },
+		initial: !logo && company[0],
+		company,
+	});
 }
 
-// The role is the heading; the company sits under it.
-function roleHeader({ title, company, logo, location }) {
-	return el(
-		"div",
-		{ class: "role-head" },
-		// Companies without a logo file get their first letter instead.
-		logo
-			? el("img", { class: "company-logo", src: logo, alt: "" })
-			: el(
-					"span",
-					{ class: "company-logo", "aria-hidden": "true" },
-					company[0],
-				),
-		el(
-			"div",
-			{},
-			el("h3", {}, title),
-			el("p", { class: "company-name" }, company),
-			el("p", { class: "company-location" }, location),
-		),
-	);
-}
-
-function experienceItem(job) {
-	return el(
-		"li",
-		{ class: "timeline-row" },
-		period(job),
-		el(
-			"div",
-			{ class: "what" },
-			roleHeader(job),
-			el("p", { class: "role-summary" }, job.summary),
-			job.about && el("p", { class: "company-about" }, job.about),
-		),
-	);
+function educationItem({ logo, achievement, ...entry }) {
+	return fill("education-template", {
+		...entry,
+		logo: logo && { src: logo },
+		noLogo: !logo,
+		achievement: Boolean(achievement),
+		achievementText: achievement?.text,
+		achievementLink: achievement && {
+			href: achievement.url,
+			text: achievement.linkText,
+		},
+	});
 }
 
 // An icon is either Font Awesome classes or the path of a local .svg file.
 // Local files are used as a mask, so they take the text colour like the others.
-function skillIcon(source) {
-	if (!source.endsWith(".svg")) {
-		return icon(source);
-	}
-	const mask = `url("${source}")`;
-	return el("span", {
-		class: "svg-icon",
-		"aria-hidden": "true",
-		style: `-webkit-mask-image: ${mask}; mask-image: ${mask}`,
+function chip({ name, icon }) {
+	const isFile = icon?.endsWith(".svg");
+	const mask = `url("${icon}")`;
+	return fill("chip-template", {
+		name,
+		icon: icon && !isFile && { class: icon },
+		svgIcon: isFile && {
+			style: `-webkit-mask-image: ${mask}; mask-image: ${mask}`,
+		},
 	});
 }
 
-function skillChip({ name, icon: source }) {
-	return el("li", {}, source && skillIcon(source), name);
-}
-
 function skillGroup({ title, items }) {
-	return el(
-		"div",
-		{},
-		el("h3", { class: "skill-title" }, title),
-		el("ul", { class: "chips" }, ...items.map(skillChip)),
-	);
+	return fill("skill-group-template", { title, chips: items.map(chip) });
 }
 
-function projectLink(iconClasses, url, text, label) {
-	return el(
-		"div",
-		{ class: "project-view-option" },
-		icon(iconClasses),
-		el("a", { href: url, "aria-label": label, target: "_blank" }, text),
-	);
+function projectCard({ image, alt, tech, github, demo, ...project }) {
+	const { name } = project;
+	return fill("project-template", {
+		...project,
+		image: { src: image, alt },
+		tech: tech?.map((item) => chip({ name: item })),
+		readMore: { "aria-label": `Read more about ${name}` },
+		github: Boolean(github),
+		githubLink: github && {
+			href: github,
+			"aria-label": `Open in GitHub: ${name}`,
+		},
+		demo: Boolean(demo),
+		demoLink: demo && { href: demo, "aria-label": `Play ${name}` },
+	});
 }
 
-function projectCard(project) {
-	const { name, summary, tech, description, image, alt, github, demo } =
-		project;
+function quoteCard({ text, more, ...quote }) {
+	return fill("quote-template", {
+		...quote,
+		text: text.map(paragraph),
+		more: Boolean(more),
+		moreText: more?.map(paragraph),
+	});
+}
 
-	return el(
-		"div",
-		{ class: "card project" },
-		el(
-			"div",
-			{ class: "project-image" },
-			el("img", { src: image, alt }),
-		),
-		el(
-			"div",
-			{ class: "sub-section" },
-			el("h3", {}, name),
-			el("p", {}, summary),
-			tech &&
-				el(
-					"ul",
-					{ class: "chips", "aria-label": "Built with" },
-					...tech.map((item) => el("li", {}, item)),
-				),
-			el(
-				"details",
-				{},
-				el("summary", { "aria-label": `Read more about ${name}` }, "Read more"),
-				el("p", {}, description),
-			),
-			el(
-				"div",
-				{ class: "project-view-options" },
-				github &&
-					projectLink(
-						"fab fa-github",
-						github,
-						"Open in GitHub",
-						`Open in GitHub: ${name}`,
-					),
-				demo &&
-					projectLink(
-						"fa fa-solid fa-rocket",
-						demo,
-						"Play",
-						`Play ${name}`,
-					),
-			),
-		),
-	);
+function activityCard({ photos, ...activity }) {
+	return fill("activity-template", {
+		...activity,
+		photos: photos?.map((photo) => fill("photo-template", { photo })),
+	});
 }
 
 function contactLink({ type, label, url }) {
-	return el(
-		"a",
-		{
-			href: url,
-			"aria-label": label,
-			target: "_blank",
-			class: "contact-links",
-		},
-		icon(CONTACT_ICONS[type]),
-	);
+	return fill("contact-template", {
+		link: { href: url, "aria-label": label },
+		icon: { class: CONTACT_ICONS[type] },
+	});
 }
 
 function render(data) {
@@ -288,6 +191,12 @@ function render(data) {
 	document
 		.getElementById("project-list")
 		.append(...data.projects.map(projectCard));
+	document
+		.getElementById("quote-list")
+		.append(...data.kindWords.map(quoteCard));
+	document
+		.getElementById("activity-list")
+		.append(...data.activities.map(activityCard));
 	document
 		.getElementById("contact-list")
 		.append(...data.contacts.map(contactLink));

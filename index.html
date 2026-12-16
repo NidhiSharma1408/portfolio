@@ -132,6 +132,16 @@
 				<h2 class="section-title">Projects</h2>
 				<div class="grid" id="project-list"></div>
 			</div>
+
+			<div class="section" id="kind-words">
+				<h2 class="section-title">Kind Words</h2>
+				<div class="quote-list" id="quote-list"></div>
+			</div>
+
+			<div class="section" id="beyond">
+				<h2 class="section-title">Beyond Work</h2>
+				<div class="activity-list" id="activity-list"></div>
+			</div>
 		</main>
 
 		<footer class="footer footer-bottom">
@@ -139,5 +149,159 @@
 			<div id="quote"></div>
 			<div id="copyright"></div>
 		</footer>
+
+		<!--
+			The shape of each block on the page. js/render.js copies a template and
+			fills every data-slot with a value from data/portfolio.json.
+			A slot with no value is removed.
+		-->
+
+		<template id="about-template">
+			<div class="about-text" data-slot="about"></div>
+			<div class="about-actions">
+				<a class="btn btn-primary" data-slot="resume" target="_blank">
+					<i class="fa-solid fa-file-lines" aria-hidden="true"></i> Resume
+				</a>
+				<a class="btn btn-outline" data-slot="linkedin" target="_blank">
+					<i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+				</a>
+				<a class="btn btn-outline" data-slot="github" target="_blank">
+					<i class="fab fa-github" aria-hidden="true"></i> GitHub
+				</a>
+			</div>
+		</template>
+
+		<template id="experience-template">
+			<li class="timeline-row">
+				<div class="when">
+					<p class="period" data-slot="period"></p>
+					<p class="duration" data-slot="duration"></p>
+				</div>
+				<div class="what">
+					<div class="role-head">
+						<img class="company-logo" data-slot="logo" alt="" />
+						<!-- shown when there is no logo file -->
+						<span class="company-logo" data-slot="initial" aria-hidden="true"></span>
+						<div>
+							<h3 data-slot="title"></h3>
+							<p class="company-name" data-slot="company"></p>
+							<p class="company-location" data-slot="location"></p>
+						</div>
+					</div>
+					<p class="role-summary" data-slot="summary"></p>
+					<p class="company-about" data-slot="about"></p>
+				</div>
+			</li>
+		</template>
+
+		<template id="education-template">
+			<li class="timeline-row">
+				<div class="when">
+					<p class="period" data-slot="years"></p>
+				</div>
+				<div class="what">
+					<div class="role-head education-head">
+						<img class="company-logo" data-slot="logo" alt="" />
+						<!-- shown when there is no logo file -->
+						<span class="company-logo" data-slot="noLogo" aria-hidden="true">
+							<i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+						</span>
+						<div class="education-text">
+							<h3 data-slot="title"></h3>
+							<p class="company-name" data-slot="field"></p>
+							<p data-slot="school"></p>
+							<p class="achievement" data-slot="achievement">
+								<i class="fa-solid fa-star" aria-hidden="true"></i>
+								<span data-slot="achievementText"></span>
+								<a data-slot="achievementLink" target="_blank"></a>
+							</p>
+						</div>
+						<span class="grade-chip" data-slot="grade"></span>
+					</div>
+				</div>
+			</li>
+		</template>
+
+		<template id="skill-group-template">
+			<div>
+				<h3 class="skill-title" data-slot="title"></h3>
+				<ul class="chips" data-slot="chips"></ul>
+			</div>
+		</template>
+
+		<!-- used for skills and for the tech list on project cards -->
+		<template id="chip-template">
+			<li>
+				<i data-slot="icon" aria-hidden="true"></i>
+				<span class="svg-icon" data-slot="svgIcon" aria-hidden="true"></span>
+				<span data-slot="name"></span>
+			</li>
+		</template>
+
+		<template id="project-template">
+			<div class="card project">
+				<div class="project-image">
+					<img data-slot="image" />
+				</div>
+				<div class="sub-section">
+					<h3 data-slot="name"></h3>
+					<p data-slot="summary"></p>
+					<ul class="chips" data-slot="tech" aria-label="Built with"></ul>
+					<details>
+						<summary data-slot="readMore">Read more</summary>
+						<p data-slot="description"></p>
+					</details>
+					<div class="project-view-options">
+						<div class="project-view-option" data-slot="github">
+							<i class="fab fa-github" aria-hidden="true"></i>
+							<a data-slot="githubLink" target="_blank">Open in GitHub</a>
+						</div>
+						<div class="project-view-option" data-slot="demo">
+							<i class="fa fa-solid fa-rocket" aria-hidden="true"></i>
+							<a data-slot="demoLink" target="_blank">Play</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</template>
+
+		<template id="quote-template">
+			<figure class="card quote-card">
+				<blockquote>
+					<div data-slot="text"></div>
+					<details data-slot="more">
+						<summary>Read more</summary>
+						<div data-slot="moreText"></div>
+					</details>
+				</blockquote>
+				<figcaption>
+					<span class="quote-name" data-slot="name"></span>
+					<span class="quote-role" data-slot="role"></span>
+				</figcaption>
+			</figure>
+		</template>
+
+		<template id="activity-template">
+			<div class="card activity">
+				<h3 data-slot="title"></h3>
+				<p class="activity-meta" data-slot="meta"></p>
+				<p data-slot="description"></p>
+				<div class="activity-photos" data-slot="photos"></div>
+			</div>
+		</template>
+
+		<template id="photo-template">
+			<img data-slot="photo" loading="lazy" />
+		</template>
+
+		<template id="paragraph-template">
+			<p data-slot="text"></p>
+		</template>
+
+		<template id="contact-template">
+			<a class="contact-links" data-slot="link" target="_blank">
+				<i data-slot="icon" aria-hidden="true"></i>
+			</a>
+		</template>
 	</body>
 </html>

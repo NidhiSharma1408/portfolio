@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+	<rect width="600" height="400" fill="#fbebda"/>
+	<circle cx="300" cy="190" r="165" fill="#f8bed7" opacity="0.45"/>
+
+	<!-- banner -->
+	<path d="M165 28H435L420 50L435 72H165L180 50Z" fill="#7f634c"/>
+	<text x="300" y="57" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Cohesion 2024</text>
+
+	<!-- confetti -->
+	<g fill="#c092ad">
+		<circle cx="86" cy="96" r="6"/><circle cx="512" cy="84" r="5"/><circle cx="128" cy="180" r="4"/><circle cx="486" cy="168" r="6"/>
+		<rect x="110" y="58" width="12" height="6" rx="2" transform="rotate(30 116 61)"/>
+		<rect x="476" y="122" width="12" height="6" rx="2" transform="rotate(-35 482 125)"/>
+	</g>
+
+	<!-- hair behind -->
+	<path d="M232 168C228 108 258 84 296 84C336 84 366 108 362 170C360 205 370 228 374 240C352 252 332 250 322 242H272C260 252 240 252 220 240C228 224 235 200 232 168Z" fill="#2b1d17"/>
+
+	<!-- neck and top -->
+	<rect x="282" y="196" width="30" height="40" rx="12" fill="#b9805c"/>
+	<path d="M226 330C228 262 250 228 284 224Q297 244 310 224C345 228 368 262 370 330Z" fill="#3e2e23"/>
+
+	<!-- own lanyard and badge -->
+	<path d="M280 227L297 278L314 227" fill="none" stroke="#c092ad" stroke-width="5"/>
+	<rect x="283" y="275" width="28" height="36" rx="4" fill="#ffffff"/>
+	<circle cx="297" cy="287" r="6" fill="#c092ad"/>
+	<rect x="288" y="297" width="18" height="4" rx="2" fill="#7f634c"/>
+
+	<!-- face -->
+	<ellipse cx="297" cy="159" rx="47" ry="53" fill="#c99270"/>
+	<path d="M249 160C244 112 268 96 298 96C332 96 352 116 347 160C340 140 332 128 322 120C306 138 278 146 252 148Z" fill="#2b1d17"/>
+	<path d="M267 149Q277 143 287 148M308 148Q318 143 328 149" fill="none" stroke="#2b1d17" stroke-width="3" stroke-linecap="round"/>
+	<path d="M269 164Q277 156 285 164M310 164Q318 156 326 164" fill="none" stroke="#2b1d17" stroke-width="3.5" stroke-linecap="round"/>
+	<path d="M297 166Q294 178 300 180" fill="none" stroke="#a66f4e" stroke-width="2.5" stroke-linecap="round"/>
+	<path d="M277 187Q297 214 318 187Q297 193 277 187Z" fill="#ffffff" stroke="#8c3f45" stroke-width="3" stroke-linejoin="round"/>
+	<ellipse cx="265" cy="180" rx="9" ry="5" fill="#e58f9b" opacity="0.55"/>
+	<ellipse cx="330" cy="180" rx="9" ry="5" fill="#e58f9b" opacity="0.55"/>
+	<circle cx="250" cy="178" r="4" fill="#f2c14e"/><circle cx="345" cy="178" r="4" fill="#f2c14e"/>
+
+	<!-- arm holding out an ID card -->
+	<path d="M346 254Q372 300 420 270" fill="none" stroke="#3e2e23" stroke-width="30" stroke-linecap="round"/>
+	<path d="M414 273L437 259" stroke="#c99270" stroke-width="18" stroke-linecap="round"/>
+	<path d="M455 236C445 196 488 196 478 236" fill="none" stroke="#c092ad" stroke-width="5"/>
+	<g transform="rotate(8 467 262)">
+		<rect x="441" y="230" width="52" height="66" rx="6" fill="#ffffff" stroke="#7f634c" stroke-width="3"/>
+		<circle cx="467" cy="251" r="10" fill="#f8bed7"/>
+		<rect x="451" y="267" width="32" height="6" rx="3" fill="#7f634c"/>
+		<rect x="456" y="279" width="22" height="5" rx="2.5" fill="#c092ad"/>
+	</g>
+	<circle cx="440" cy="262" r="12" fill="#c99270"/>
+
+	<!-- the person receiving it -->
+	<path d="M600 312Q560 322 516 286" fill="none" stroke="#7f634c" stroke-width="30" stroke-linecap="round"/>
+	<path d="M519 289L499 275" stroke="#a9714f" stroke-width="18" stroke-linecap="round"/>
+	<circle cx="495" cy="272" r="12" fill="#a9714f"/>
+
+	<!-- table with goodie bags -->
+	<rect x="60" y="322" width="480" height="18" rx="6" fill="#7f634c"/>
+	<rect x="80" y="340" width="440" height="60" fill="#c092ad"/>
+	<g stroke="#3e2e23" stroke-width="4" fill="none">
+		<path d="M108 270C108 244 138 244 138 270"/>
+		<path d="M172 282C172 260 198 260 198 282"/>
+	</g>
+	<path d="M94 266H152L157 322H89Z" fill="#ffffff"/>
+	<path d="M161 278H209L213 322H157Z" fill="#f8bed7"/>
+	<circle cx="123" cy="294" r="11" fill="#c092ad"/>
+	<circle cx="185" cy="300" r="8" fill="#7f634c"/>
+</svg>

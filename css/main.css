@@ -460,6 +460,17 @@ a.btn-primary:hover {
 	flex: 1;
 }
 
+.education-text .achievement {
+	margin-top: 0.5rem;
+	font-size: 0.9rem;
+
+	/* Font Awesome swaps the <i> for an <svg> */
+	i,
+	svg {
+		color: var(--color-primary);
+	}
+}
+
 .grade-chip {
 	flex-shrink: 0;
 	border-radius: 999px;
@@ -503,6 +514,84 @@ span.company-logo {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 16px;
+}
+
+.quote-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 1.5rem;
+
+	.quote-card {
+		margin: 0;
+		text-align: left;
+	}
+
+	blockquote {
+		margin: 0;
+
+		details {
+			margin-bottom: 0.75rem;
+		}
+
+		summary {
+			cursor: pointer;
+			font-weight: 700;
+			color: var(--color-primary);
+			margin-bottom: 0.75rem;
+		}
+
+		p {
+			margin: 0 0 0.75rem;
+		}
+	}
+
+	figcaption span {
+		display: block;
+	}
+
+	.quote-name {
+		color: var(--text-heading);
+		font-weight: 700;
+	}
+
+	.quote-role {
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+}
+
+.activity-list {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.activity {
+	p {
+		margin-bottom: 0;
+	}
+
+	.activity-meta {
+		color: var(--text-muted);
+		font-size: 0.85rem;
+		margin-bottom: 0.5rem;
+	}
+}
+
+.activity-photos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 1rem;
+
+	img {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: 8px;
+	}
 }
 
 .project {
@@ -665,7 +754,12 @@ span.company-logo {
 		height: 150px;
 	}
 
-	.grid {
+	.grid,
+	.quote-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.activity-photos {
 		grid-template-columns: minmax(0, 1fr);
 	}
 

@@ -57,7 +57,12 @@
 			"field": "Computer Science and Information Technology",
 			"years": "2019 – 2023",
 			"grade": "9 CGPA",
-			"school": "Ajay Kumar Garg Engineering College, Ghaziabad"
+			"school": "Ajay Kumar Garg Engineering College, Ghaziabad",
+			"achievement": {
+				"text": "Selected for Gainsight in a 2-day AKTU campus drive: 1 of 14 chosen from 750+ candidates.",
+				"url": "./images/events/aktu-selection-news.webp",
+				"linkText": "View Dainik Jagran clipping (Hindi)"
+			}
 		},
 		{
 			"title": "Senior Secondary (10+2)",
@@ -287,6 +292,88 @@
 			"image": "./images/currency_converter.webp",
 			"alt": "Currency converter window converting US dollars to Indian rupees",
 			"github": "https://github.com/NidhiSharma1408/CURRENCY-CONVERTER"
+		}
+	],
+	"kindWords": [
+		{
+			"text": [
+				"I had the pleasure of managing Nidhi for almost three and a half years at Gainsight, where she was a developer on my team.",
+				"Her growth during that time was remarkable. She quickly took on bigger and more complex challenges and owned features end to end, from the UI through the full stack. She consistently delivered on her commitments, and she was always looking for ways to get better – actively asking for feedback and acting on it.",
+				"Just as impressive is who she is as a colleague: pleasant, respectful, and a genuine team player. Nidhi has the potential to excel at anything she sets her mind to, and any team that hires her will be lucky to have her. I recommend her without hesitation."
+			],
+			"name": "Moran Ohana",
+			"role": "Director of Engineering · Managed me at Gainsight"
+		},
+		{
+			"text": [
+				"\"Exceptional ownership and a strong passion for development\" are the first things that come to mind when I think about Nidhi. I've had the pleasure of working with her for over three years, and it has been a wonderful experience.",
+				"What impresses me most about Nidhi is her ability to take complete ownership of complex features and deliver them independently with great quality. She consistently delivers beyond expectations while maintaining a strong focus on productivity and attention to detail."
+			],
+			"name": "Venkata Krishna Inti",
+			"role": "SSE at Gainsight · Senior colleague",
+			"more": [
+				"One example that stands out is her end-to-end ownership of the In-App Hub Editor revamp. She completed the work ahead of the estimated timeline, handled bug fixes, and ensured thorough end-to-end test coverage. Beyond this, she has independently delivered several other complex initiatives, including Dashboard Export, building reusable web components that could be shared across different teams, maintaining a centralized component library used across multiple projects, and integrating various third-party tools into the application.",
+				"She is also enthusiastic about exploring new technologies and bringing innovative ideas into development. I particularly admire how effectively she embraces AI tools and uses them to improve her productivity and introduce more efficient development practices within the team.",
+				"Beyond her technical abilities, Nidhi is a positive, approachable, and collaborative person who makes working together enjoyable.",
+				"It has genuinely been a pleasure working with her. Nidhi would be a valuable addition to any team looking for a developer with strong technical skills, ownership, problem-solving abilities, and a continuous learning mindset. She has my wholehearted recommendation. Wishing her all the best in her future endeavors!"
+			]
+		},
+		{
+			"text": [
+				"So lucky to have met you ❤️ You’ve been such a wonderful part of this journey, both professionally and personally.",
+				"Wishing you all the happiness, success and exciting adventures in this next chapter. You deserve nothing but the best, and I can’t wait to see where life takes you next! 🫶✨"
+			],
+			"name": "Miri Finz",
+			"role": "Frontend Engineer at Gainsight"
+		},
+		{
+			"text": [
+				"I was very impressed with your ability to tackle complex problems, educate yourself and find appropriate solutions, really matching what would be expected of a senior engineer."
+			],
+			"name": "Senior at work",
+			"role": "GroundTruth"
+		},
+		{
+			"text": [
+				"Wish you best of luck for your future endeavour. You are very hard working & talented employee. Keep it up."
+			],
+			"name": "Senior at work",
+			"role": "GroundTruth"
+		},
+		{
+			"text": [
+				"Amazing work this time Nidhi. You are the topper of the batch. Well done and keep it up!"
+			],
+			"name": "Tutor",
+			"role": "Gainsight"
+		}
+	],
+	"activities": [
+		{
+			"title": "Mentored 150+ students in competitive programming",
+			"meta": "College workshop · 4 days · 2022",
+			"description": "Mentored students at a four-day competitive programming workshop at my college.",
+			"photos": [
+				{
+					"src": "./images/events/cp-workshop-teaching.webp",
+					"alt": "Explaining a C++ program on stage with a microphone during the workshop"
+				},
+				{
+					"src": "./images/events/cp-workshop-hall.webp",
+					"alt": "A full lecture hall of students working on laptops during the workshop"
+				}
+			]
+		},
+		{
+			"title": "Volunteer, Cohesion 2024",
+			"meta": "Company internal event · Gainsight · 2024",
+			"description": "Helped hand out goodies and ID cards, and arrange the seating.",
+			"photos": [
+				{
+					"src": "./images/events/cohesion-illustration.svg",
+					"alt": "Illustration of a smiling volunteer handing out an ID card at the Cohesion 2024 welcome desk"
+				}
+			]
 		}
 	],
 	"contacts": [
