@@ -650,6 +650,16 @@ span.company-logo {
 		margin-left: calc(48px + 0.9rem);
 	}
 
+	/* keeps the three buttons on one line */
+	.about-actions {
+		gap: 0.5rem;
+
+		.btn {
+			padding: 0.55rem 0.7rem;
+			font-size: 0.875rem;
+		}
+	}
+
 	.profile-pic {
 		width: 150px;
 		height: 150px;

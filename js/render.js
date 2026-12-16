@@ -23,7 +23,7 @@ function icon(classes) {
 
 // The photo, name and tagline are already in index.html; refresh them from the data.
 function renderAbout(profile, contacts) {
-	const { name, tagline, subline, photo, photoAlt, about } = profile;
+	const { name, tagline, subline, photo, photoAlt, about, resume } = profile;
 	const section = document.getElementById("about");
 	const image = section.querySelector(".profile-pic");
 	image.src = photo;
@@ -40,7 +40,14 @@ function renderAbout(profile, contacts) {
 		el(
 			"div",
 			{ class: "about-actions" },
-			profileButton(contacts, "linkedin", "LinkedIn", "btn-primary"),
+			resume &&
+				el(
+					"a",
+					{ class: "btn btn-primary", href: resume, target: "_blank" },
+					icon("fa-solid fa-file-lines"),
+					" Resume",
+				),
+			profileButton(contacts, "linkedin", "LinkedIn", "btn-outline"),
 			profileButton(contacts, "github", "GitHub", "btn-outline"),
 		),
 	);
