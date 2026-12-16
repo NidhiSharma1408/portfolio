@@ -1,0 +1,119 @@
+{
+	"profile": {
+		"name": "Nidhi Sharma",
+		"tagline": "Software Engineer | React, TypeScript, Python, C++ | Full-Stack and AI-Assisted Development",
+		"photo": "./images/profile_pic.jpeg",
+		"photoAlt": "Profile Picture of Nidhi Sharma",
+		"about": [
+			"I'm a frontend engineer at Gainsight PX, working mostly in React and TypeScript.",
+			"Since August 2023 I've worked across seven production applications, building things like dashboards with drag-and-drop widgets and chart exports, a rich-text editor integration, and a RAG-based chatbot for the Knowledge Center Bot.",
+			"Recently I led a full revamp of the in-app hub editor (KC Bot v2) and shipped it in a week, using Claude Code throughout the build. I owned it end to end, including the Playwright tests and manual QA. It has been in production for two months with no bugs and no customer escalations. On the way, I took the project from 300+ TypeScript errors to zero and from no tests to 85%+ coverage on the editor.",
+			"For eight sprints in a row I ranked in the top three most productive engineers company-wide, measured on pull requests, features shipped and bugs closed. I also join customer calls and debug issues live with international customers.",
+			"Before Gainsight, I interned on a C++ team at GroundTruth, where I migrated a production system from x86_64 to ARM64 on AWS Graviton. Most of that work was debugging segmentation faults with GDB and building out the build and CI tooling.",
+			"These days I'm also learning Java and building agent workflows with MCP servers."
+		]
+	},
+	"education": [
+		{
+			"title": "Bachelor of Technology",
+			"field": "Computer Science and Information Technology",
+			"years": "2019 - 2023",
+			"grade": "9 CGPA",
+			"school": "Ajay Kumar Garg Engineering College, Ghaziabad"
+		},
+		{
+			"title": "Senior Secondary (10+2)",
+			"years": "2018-2019",
+			"grade": "95%",
+			"school": "City Vocational Public School, Meerut"
+		},
+		{
+			"title": "High School (10th)",
+			"years": "2016-2017",
+			"grade": "9.6 CGPA",
+			"school": "City Vocational Public School, Meerut"
+		}
+	],
+	"skills": [
+		{
+			"title": "Programming Languages",
+			"items": "C, C++, Python, Java, JavaScript, TypeScript"
+		},
+		{
+			"title": "Web Development",
+			"items": "React.js, Node.js, Django, Springboot, HTML, CSS and Media Query for Static and Responsive web page development."
+		},
+		{
+			"title": "AI tools",
+			"items": "Claude Code, GitHub Copilot, MCP, Skills, RAG"
+		},
+		{
+			"title": "Others",
+			"items": "SQL, Linux, Git, Docker, Jenkins, Jmeter"
+		},
+		{
+			"title": "Subjects",
+			"items": "OOPs, DSA, OS, DBMS"
+		}
+	],
+	"projects": [
+		{
+			"name": "Face recognition system",
+			"description": "An automated attendance system written in Python utilising the machine learning libraries MTCNN and VGGFace, with the GUI built using the Tkinter toolkit.",
+			"image": "./images/face-recog.webp",
+			"alt": "Face recognition attendance system showing a recognised student and the list of attendance marked today",
+			"github": "https://github.com/NidhiSharma1408/vggface-recog"
+		},
+		{
+			"name": "The Flow (Trello)",
+			"description": "A fully responsive Trello-inspired project management application built using React.js, Django, Redux, and Material UI, featuring Kanban boards, drag-and-drop task management, authentication, team collaboration, user profiles, and task tracking.",
+			"image": "./images/trello.webp",
+			"alt": "The Flow dashboard showing favourite, personal and team boards",
+			"github": "https://github.com/NidhiSharma1408/TrelloClone"
+		},
+		{
+			"name": "SmartLearn (Google Classroom)",
+			"description": "An educational platform that enables teachers to manage classrooms, assignments, quizzes, attendance, and live classes while allowing students to collaborate, resolve doubts, access learning resources, organize tasks, and interact through public interest-based forums.",
+			"image": "./images/smartlearn.webp",
+			"alt": "SmartLearn mobile app screens showing classrooms and assignments",
+			"github": "https://github.com/NidhiSharma1408/SmartLearn"
+		},
+		{
+			"name": "Space Invaders Game",
+			"description": "Space invader game created using HTML, CSS and pure JavaScript. The game consists of 9 levels with different difficulties. This is only for playing on laptop or desktop.",
+			"image": "./images/spaceinvaders.webp",
+			"alt": "Space Invaders gameplay with a spaceship firing at rows of alien ships",
+			"github": "https://github.com/NidhiSharma1408/space-invader",
+			"demo": "https://nidhisharma1408.github.io/space-invader/html/index.html"
+		},
+		{
+			"name": "Currency converter in Python",
+			"description": "This is an application that converts the currency of one country to another in seconds. It uses real time data from an API and its GUI is very simple to use.",
+			"image": "./images/currency_converter.webp",
+			"alt": "Currency converter window converting US dollars to Indian rupees",
+			"github": "https://github.com/NidhiSharma1408/CURRENCY-CONVERTER"
+		}
+	],
+	"contacts": [
+		{
+			"type": "linkedin",
+			"label": "LinkedIn profile",
+			"url": "https://www.linkedin.com/in/nidhisharma1408"
+		},
+		{
+			"type": "github",
+			"label": "GitHub profile",
+			"url": "https://github.com/NidhiSharma1408"
+		},
+		{
+			"type": "email",
+			"label": "Send an email",
+			"url": "https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nidhisharmacsit@gmail.com"
+		}
+	],
+	"footer": {
+		"quote": "If you want to shine like a sun, first burn like a sun.",
+		"quoteAuthor": "Dr. APJ Abdul Kalam",
+		"copyright": "© 2026 Nidhi Sharma"
+	}
+}

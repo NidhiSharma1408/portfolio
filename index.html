@@ -5,6 +5,37 @@
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<title>Nidhi Sharma - Software Engineer</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Portfolio of Nidhi Sharma, a software engineer working with React, TypeScript, Python and C++."
+		/>
+		<link
+			rel="canonical"
+			href="https://nidhisharma1408.github.io/portfolio/"
+		/>
+
+		<!-- Link previews. These need full URLs. -->
+		<meta property="og:type" content="website" />
+		<meta
+			property="og:url"
+			content="https://nidhisharma1408.github.io/portfolio/"
+		/>
+		<meta property="og:title" content="Nidhi Sharma - Software Engineer" />
+		<meta
+			property="og:description"
+			content="Portfolio of Nidhi Sharma, a software engineer working with React, TypeScript, Python and C++."
+		/>
+		<meta
+			property="og:image"
+			content="https://nidhisharma1408.github.io/portfolio/images/social-preview.png"
+		/>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Nidhi Sharma, Software Engineer: React, TypeScript, Python, C++"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
 		<link
 			rel="stylesheet"
 			type="text/css"
@@ -19,6 +50,7 @@
 			src="https://kit.fontawesome.com/f32393d376.js"
 			crossorigin="anonymous"
 		></script>
+		<script src="./js/render.js" defer></script>
 	</head>
 	<body>
 		<nav class="navbar" aria-label="Main">
@@ -48,7 +80,17 @@
 		</nav>
 
 		<main class="container">
+			<p id="load-error" role="alert" hidden>
+				The portfolio content could not be loaded. Please refresh the
+				page.
+			</p>
+			<noscript>
+				<p>Please enable JavaScript to view this portfolio.</p>
+			</noscript>
+
 			<div class="section" id="about">
+				<!-- Also in the HTML so search engines see it without JavaScript.
+				     The script replaces it with the values in portfolio.json. -->
 				<div class="sub-section">
 					<img
 						class="profile-pic"
@@ -63,347 +105,28 @@
 						</p>
 					</div>
 				</div>
-
-				<div class="card">
-					<p>
-						I'm a frontend engineer at Gainsight PX, working mostly
-						in React and TypeScript.
-					</p>
-					<p>
-						Since August 2023 I've worked across seven production
-						applications, building things like dashboards with
-						drag-and-drop widgets and chart exports, a rich-text
-						editor integration, and a RAG-based chatbot for the
-						Knowledge Center Bot.
-					</p>
-					<p>
-						Recently I led a full revamp of the in-app hub editor
-						(KC Bot v2) and shipped it in a week, using Claude Code
-						throughout the build. I owned it end to end, including
-						the Playwright tests and manual QA. It has been in
-						production for two months with no bugs and no customer
-						escalations. On the way, I took the project from 300+
-						TypeScript errors to zero and from no tests to 85%+
-						coverage on the editor.
-					</p>
-					<p>
-						For eight sprints in a row I ranked in the top three
-						most productive engineers company-wide, measured on pull
-						requests, features shipped and bugs closed. I also join
-						customer calls and debug issues live with international
-						customers.
-					</p>
-
-					<p>
-						Before Gainsight, I interned on a C++ team at
-						GroundTruth, where I migrated a production system from
-						x86_64 to ARM64 on AWS Graviton. Most of that work was
-						debugging segmentation faults with GDB and building out
-						the build and CI tooling.
-					</p>
-					<p>
-						These days I'm also learning Java and building agent
-						workflows with MCP servers.
-					</p>
-				</div>
 			</div>
 
 			<div class="section" id="education">
 				<h2 class="section-title">Education</h2>
-				<div class="card sub-section">
-					<div class="education-item">
-						<div class="f-row">
-							<div>
-								<h3>Bachelor of Technology</h3>
-								<p class="degree-field">
-									Computer Science and Information Technology
-								</p>
-							</div>
-
-							<div>2019 - 2023</div>
-						</div>
-
-						<p class="grade">Grade: 9 CGPA</p>
-						<div>
-							Ajay Kumar Garg Engineering College, Ghaziabad
-						</div>
-					</div>
-
-					<div class="education-item">
-						<div class="f-row">
-							<h3>Senior Secondary (10+2)</h3>
-							<div>2018-2019</div>
-						</div>
-						<p class="grade">Grade: 95%</p>
-						<div>City Vocational Public School, Meerut</div>
-					</div>
-					<div class="education-item">
-						<div class="f-row">
-							<h3>High School (10th)</h3>
-							<div>2016-2017</div>
-						</div>
-						<p class="grade">Grade: 9.6 CGPA</p>
-						<div>City Vocational Public School, Meerut</div>
-					</div>
-				</div>
+				<div class="card sub-section" id="education-list"></div>
 			</div>
 
 			<div class="section" id="skills">
 				<h2 class="section-title">Skills</h2>
-				<div class="card sub-section">
-					<div>
-						<h3 class="skill-title">Programming Languages</h3>
-						C, C++, Python, Java, JavaScript, TypeScript
-					</div>
-					<div>
-						<h3 class="skill-title">Web Development</h3>
-						React.js, Node.js, Django, Springboot, HTML, CSS and
-						Media Query for Static and Responsive web page
-						development.
-					</div>
-					<div>
-						<h3 class="skill-title">AI tools</h3>
-						Claude Code, GitHub Copilot, MCP, Skills, RAG
-					</div>
-					<div>
-						<h3 class="skill-title">Others</h3>
-						SQL, Linux, Git, Docker, Jenkins, Jmeter
-					</div>
-					<div>
-						<h3 class="skill-title">Subjects</h3>
-						OOPs, DSA, OS, DBMS
-					</div>
-				</div>
+				<div class="card sub-section" id="skills-list"></div>
 			</div>
 
 			<div class="section" id="project">
 				<h2 class="section-title">Projects</h2>
-
-				<div class="grid">
-					<div class="card project">
-						<div class="project-image">
-							<img
-								src="./images/face-recog.webp"
-								alt="Face recognition attendance system showing a recognised student and the list of attendance marked today"
-							/>
-						</div>
-						<div class="sub-section">
-							<h3>Face recognition system</h3>
-
-							<p>
-								An automated attendance system written in Python
-								utilising the machine learning libraries MTCNN
-								and VGGFace, with the GUI built using the
-								Tkinter toolkit.
-							</p>
-
-							<div class="project-view-options">
-								<div class="project-view-option">
-									<i
-										class="fab fa-github"
-										aria-hidden="true"
-									></i>
-									<a
-										href="https://github.com/NidhiSharma1408/vggface-recog"
-										aria-label="Open in GitHub: Face recognition system"
-										target="_blank"
-									>
-										Open in GitHub
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="card project">
-						<div class="project-image">
-							<img
-								src="./images/trello.webp"
-								alt="The Flow dashboard showing favourite, personal and team boards"
-							/>
-						</div>
-						<div class="sub-section">
-							<h3>The Flow (Trello)</h3>
-
-							<p>
-								A fully responsive Trello-inspired project
-								management application built using React.js,
-								Django, Redux, and Material UI, featuring Kanban
-								boards, drag-and-drop task management,
-								authentication, team collaboration, user
-								profiles, and task tracking.
-							</p>
-
-							<div class="project-view-options">
-								<div class="project-view-option">
-									<i
-										class="fab fa-github"
-										aria-hidden="true"
-									></i>
-									<a
-										href="https://github.com/NidhiSharma1408/TrelloClone"
-										aria-label="Open in GitHub: The Flow (Trello)"
-										target="_blank"
-									>
-										Open in GitHub
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="card project">
-						<div class="project-image">
-							<img
-								src="./images/smartlearn.webp"
-								alt="SmartLearn mobile app screens showing classrooms and assignments"
-							/>
-						</div>
-						<div class="sub-section">
-							<h3>SmartLearn (Google Classroom)</h3>
-
-							<p>
-								An educational platform that enables teachers to
-								manage classrooms, assignments, quizzes,
-								attendance, and live classes while allowing
-								students to collaborate, resolve doubts, access
-								learning resources, organize tasks, and interact
-								through public interest-based forums.
-							</p>
-
-							<div class="project-view-options">
-								<div class="project-view-option">
-									<i
-										class="fab fa-github"
-										aria-hidden="true"
-									></i>
-									<a
-										href="https://github.com/NidhiSharma1408/SmartLearn"
-										aria-label="Open in GitHub: SmartLearn (Google Classroom)"
-										target="_blank"
-									>
-										Open in GitHub
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="card project">
-						<div class="project-image">
-							<img
-								src="./images/spaceinvaders.webp"
-								alt="Space Invaders gameplay with a spaceship firing at rows of alien ships"
-							/>
-						</div>
-						<div class="sub-section">
-							<h3>Space Invaders Game</h3>
-
-							<p>
-								Space invader game created using HTML, CSS and
-								pure JavaScript. The game consists of 9 levels
-								with different difficulties. This is only for
-								playing on laptop or desktop.
-							</p>
-
-							<div class="project-view-options">
-								<div class="project-view-option">
-									<i
-										class="fab fa-github"
-										aria-hidden="true"
-									></i>
-									<a
-										href="https://github.com/NidhiSharma1408/space-invader"
-										aria-label="Open in GitHub: Space Invaders Game"
-										target="_blank"
-									>
-										Open in GitHub
-									</a>
-								</div>
-
-								<div class="project-view-option">
-									<i
-										class="fa fa-solid fa-rocket"
-										aria-hidden="true"
-									></i>
-									<a
-										href="https://nidhisharma1408.github.io/space-invader/html/index.html"
-										aria-label="Play Space Invaders Game"
-										target="_blank"
-										>Play</a
-									>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="card project">
-						<div class="project-image">
-							<img
-								src="./images/currency_converter.webp"
-								alt="Currency converter window converting US dollars to Indian rupees"
-							/>
-						</div>
-						<div class="sub-section">
-							<h3>Currency converter in Python</h3>
-
-							<p>
-								This is an application that converts the
-								currency of one country to another in seconds.
-								It uses real time data from an API and its GUI
-								is very simple to use.
-							</p>
-
-							<div class="project-view-options">
-								<div class="project-view-option">
-									<i
-										class="fab fa-github"
-										aria-hidden="true"
-									></i>
-									<a
-										href="https://github.com/NidhiSharma1408/CURRENCY-CONVERTER"
-										aria-label="Open in GitHub: Currency converter in Python"
-										target="_blank"
-									>
-										Open in GitHub
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+				<div class="grid" id="project-list"></div>
 			</div>
 		</main>
 
 		<footer class="footer footer-bottom">
-			<div class="contact-list">
-				<a
-					href="https://www.linkedin.com/in/nidhisharma1408"
-					aria-label="LinkedIn profile"
-					target="_blank"
-					class="contact-links"
-				>
-					<i class="fab fa-linkedin" aria-hidden="true"></i>
-				</a>
-				<a
-					href="https://github.com/NidhiSharma1408"
-					aria-label="GitHub profile"
-					target="_blank"
-					class="contact-links"
-				>
-					<i class="fab fa-github" aria-hidden="true"></i>
-				</a>
-				<a
-					href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nidhisharmacsit@gmail.com"
-					aria-label="Send an email"
-					target="_blank"
-					class="contact-links"
-				>
-					<i class="far fa-envelope-open" aria-hidden="true"></i>
-				</a>
-			</div>
-
-			<div>
-				&ldquo;If you want to shine like a sun, first burn like a
-				sun.&rdquo; &mdash; Dr. APJ Abdul Kalam
-			</div>
-			<div>&copy; 2026 Nidhi Sharma</div>
+			<div class="contact-list" id="contact-list"></div>
+			<div id="quote"></div>
+			<div id="copyright"></div>
 		</footer>
 	</body>
 </html>
