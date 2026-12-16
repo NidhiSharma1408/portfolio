@@ -298,6 +298,33 @@ textarea:focus {
 	text-align: center;
 }
 
+.subline {
+	color: var(--text-muted);
+	font-size: 0.95rem;
+	margin-bottom: 0;
+}
+
+.about-text {
+	max-width: 42rem;
+	text-align: center;
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.about-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+/* the general link hover style would make this text dark on brown */
+a.btn-primary:hover {
+	color: #ffffff;
+}
+
 .section {
 	/* keeps headings clear of the sticky navbar */
 	scroll-margin-top: 5rem;
@@ -500,10 +527,32 @@ span.company-logo {
 
 	.sub-section {
 		flex: 1;
+		gap: 12px;
 	}
 
 	p {
 		margin-bottom: 0;
+	}
+
+	.chips {
+		margin-top: 0;
+	}
+
+	details {
+		width: 100%;
+		font-size: 0.925rem;
+	}
+
+	summary {
+		width: fit-content;
+		color: var(--color-primary);
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	details p {
+		margin-top: 0.5rem;
+		font-size: 0.925rem;
 	}
 
 	.project-view-options {

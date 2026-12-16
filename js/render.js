@@ -22,15 +22,41 @@ function icon(classes) {
 }
 
 // The photo, name and tagline are already in index.html; refresh them from the data.
-function renderAbout({ name, tagline, photo, photoAlt, about }) {
+function renderAbout(profile, contacts) {
+	const { name, tagline, subline, photo, photoAlt, about } = profile;
 	const section = document.getElementById("about");
 	const image = section.querySelector(".profile-pic");
 	image.src = photo;
 	image.alt = photoAlt;
 	document.getElementById("name").textContent = name;
 	section.querySelector(".tagline").textContent = tagline;
+	section.querySelector(".subline").textContent = subline;
 	section.append(
-		el("div", { class: "card" }, ...about.map((text) => el("p", {}, text))),
+		el(
+			"div",
+			{ class: "about-text" },
+			...about.map((text) => el("p", {}, text)),
+		),
+		el(
+			"div",
+			{ class: "about-actions" },
+			profileButton(contacts, "linkedin", "LinkedIn", "btn-primary"),
+			profileButton(contacts, "github", "GitHub", "btn-outline"),
+		),
+	);
+}
+
+// A button in the top section for one of the entries in "contacts".
+function profileButton(contacts, type, text, style) {
+	const contact = contacts.find((item) => item.type === type);
+	return (
+		contact &&
+		el(
+			"a",
+			{ class: `btn ${style}`, href: contact.url, target: "_blank" },
+			icon(CONTACT_ICONS[type]),
+			` ${text}`,
+		)
 	);
 }
 
@@ -177,7 +203,10 @@ function projectLink(iconClasses, url, text, label) {
 	);
 }
 
-function projectCard({ name, description, image, alt, github, demo }) {
+function projectCard(project) {
+	const { name, summary, tech, description, image, alt, github, demo } =
+		project;
+
 	return el(
 		"div",
 		{ class: "card project" },
@@ -190,7 +219,19 @@ function projectCard({ name, description, image, alt, github, demo }) {
 			"div",
 			{ class: "sub-section" },
 			el("h3", {}, name),
-			el("p", {}, description),
+			el("p", {}, summary),
+			tech &&
+				el(
+					"ul",
+					{ class: "chips", "aria-label": "Built with" },
+					...tech.map((item) => el("li", {}, item)),
+				),
+			el(
+				"details",
+				{},
+				el("summary", { "aria-label": `Read more about ${name}` }, "Read more"),
+				el("p", {}, description),
+			),
 			el(
 				"div",
 				{ class: "project-view-options" },
@@ -227,7 +268,7 @@ function contactLink({ type, label, url }) {
 }
 
 function render(data) {
-	renderAbout(data.profile);
+	renderAbout(data.profile, data.contacts);
 	document
 		.getElementById("experience-list")
 		.append(...data.experience.map(experienceItem));
